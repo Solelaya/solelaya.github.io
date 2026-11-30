@@ -73,7 +73,7 @@ async function sendSupportNotificationEmail(payload) {
     : "Full Account & All Cloud Data Deletion";
 
   const textBody = [
-    "New Quizly: World Flags Account Deletion Request",
+    "New Quizly: World Geography Account Deletion Request",
     "===============================================",
     `Reference ID: ${payload.referenceId}`,
     `Status: PENDING (7 business days SLA)`,
