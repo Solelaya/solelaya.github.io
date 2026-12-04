@@ -1,4 +1,4 @@
 # Quizly: World Geography — Authorized Digital Sellers (app-ads.txt)
 # Generate your exact compliant line inside the app (Profile -> Play Store Launch Kit -> Dynamic app-ads.txt Generator)
 # and paste it below, replacing pub-0000000000000000 with your real 16-digit AdMob Publisher ID before publishing to https://solelaya.github.io/app-ads.txt
-google.com, pub-4900872343781746, DIRECT, f08c47fec0942fa0
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
