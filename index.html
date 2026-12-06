@@ -1024,21 +1024,43 @@
     .payout-calc-metric-val.is-php { color: #fcd34d; }
     .payout-calc-metric-val.is-tier { color: #7dd3fc; font-size: 14px; }
     .payout-calc-progress-track {
-      height: 8px;
+      position: relative;
+      height: 9px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.18);
+      border: 1px solid rgba(148, 163, 184, 0.28);
       overflow: hidden;
       margin-bottom: 6px;
     }
     .payout-calc-progress-fill {
+      position: relative;
       height: 100%;
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #38bdf8, #10b981);
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: width;
+      overflow: hidden;
     }
     .payout-calc-progress-fill.is-eligible {
       background: linear-gradient(90deg, #10b981, #fbbf24);
+    }
+    .payout-calc-progress-fill::after,
+    .badge-tier-bar-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 36%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: translateX(-140%);
+      pointer-events: none;
+    }
+    .payout-calc-progress-fill.is-spring-pulse::after,
+    .badge-tier-bar-fill.is-spring-pulse::after {
+      animation: springBarShimmer 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes springBarShimmer {
+      from { transform: translateX(-140%); }
+      to { transform: translateX(340%); }
     }
     .payout-calc-status {
       font-size: 12.5px;
@@ -1392,18 +1414,22 @@
       font-weight: 800;
     }
     .badge-tier-bar-track {
+      position: relative;
       width: 100%;
       height: 10px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.18);
+      border: 1px solid rgba(148, 163, 184, 0.28);
       overflow: hidden;
     }
     .badge-tier-bar-fill {
+      position: relative;
       height: 100%;
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #f59e0b, #10b981);
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: width;
+      overflow: hidden;
     }
     .badge-tier-progress-meta {
       margin-top: 8px;
@@ -1749,14 +1775,6 @@
     }
     .geo-map-style-switch[aria-checked="true"] .geo-switch-thumb {
       transform: translateX(13px);
-    }
-    .geo-map-confetti-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 9;
     }
     .geo-map-zoom-controls {
       position: absolute;
@@ -2538,7 +2556,7 @@
         </div>
       </div>
       <p>
-        Official companion portal &amp; guide for the <strong>Quizly: World Geography</strong> Android app — featuring 10 geography quiz modes, 1v1 Live Geo Duels, 100% Free-Entry Prize Draws, and transparent cash payouts (GCash, MariBank, Maya, Wise, and PayPal).
+        Official <strong>details-only companion portal &amp; guide</strong> for the <strong>Quizly: World Geography</strong> Android app (not playable in browser — play exclusively in the Android app). Explore all 10 geography quiz modes, 1v1 Live Geo Duels, 100% Free-Entry Prize Draws, and transparent cash payouts (GCash, MariBank, Maya, Wise, and PayPal).
         <strong>18+ only · 100% free to play</strong> — zero deposits, zero coin-purchased tickets, and zero in-app purchases required.
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 10px;">
@@ -2656,11 +2674,11 @@
             <h3>🏁 Flag Quizzes</h3>
             <span class="tutorial-pill tutorial-pill-flags">4 MODES</span>
           </div>
-          <p>Recognize national flags fast across <strong>Classic</strong>, <strong>Reverse</strong>, <strong>60s Blitz</strong>, and <strong>Continent Tour</strong>.</p>
+          <p>Recognize national flags fast across <strong>Classic</strong>, <strong>Reverse</strong>, <strong>60s Blitz</strong>, and <strong>Continent Tour</strong> with smart visual-similarity confusers (e.g. Indonesia vs. Poland).</p>
           <ul>
-            <li>Build streaks up to <strong>3.0x combo</strong> multipliers in 60-second runs.</li>
-            <li>Start every UTC day with <strong>5 free Energy Hearts</strong> (auto-refills to 5 at 00:00 UTC).</li>
-            <li>Every qualifying round auto-credits Coins + <strong>1 Free Draw Ticket Token</strong>.</li>
+            <li>Progressive Easy → Medium → Hard lookalike flag mapping plus up to <strong>3.0x combo</strong> multipliers.</li>
+            <li>Start every UTC day with <strong>5 free Energy Hearts</strong> (auto-refills to 5 at 00:00 UTC) and <strong>5 ❤️ lives</strong> per round.</li>
+            <li>Every qualifying round auto-credits Coins + <strong>1 Free Draw Ticket Token</strong> with instant sound feedback.</li>
           </ul>
         </article>
 
@@ -2697,7 +2715,7 @@
           </div>
           <p>Play the global <strong>Daily 10 World Challenge</strong>, <strong>24 World Landmarks</strong>, <strong>38 Currencies &amp; Languages</strong>, and <strong>1v1 Live Geo Duels</strong> inside the Android app.</p>
           <ul>
-            <li><strong>Daily 10 Challenge:</strong> Same 10 UTC-seeded questions globally + shareable 🟩/🟥 emoji grid!</li>
+            <li><strong>Daily 10 Challenge:</strong> <strong>5 ❤️ lives</strong> · same 10 UTC-seeded global questions + shareable 🟩/🟥 emoji grid!</li>
             <li><strong>1v1 Live Geo Duel:</strong> Create a private room code in-app, share the invite link, or race the Pace Bot.</li>
             <li><strong>Landmarks &amp; Currencies:</strong> Master iconic monuments, official currencies, and languages.</li>
           </ul>
@@ -2707,10 +2725,10 @@
       <div id="geo-map-preview-card" class="geo-preview-shell" aria-labelledby="geo-map-preview-heading">
         <div class="geo-preview-header">
           <div>
-            <div class="badge">READ-ONLY 2.5D MAP EXPLORER PREVIEW · D3-ZOOM TOUCH</div>
-            <h3 id="geo-map-preview-heading" style="margin:6px 0 2px; color:var(--text);">Inspect Real Country Silhouettes (Pinch &amp; Pan Preview)</h3>
+            <div class="badge">DETAILS-ONLY VISUAL PREVIEW · NOT PLAYABLE IN BROWSER</div>
+            <h3 id="geo-map-preview-heading" style="margin:6px 0 2px; color:var(--text);">Read-Only 2.5D Country Silhouette &amp; Facts Showcase</h3>
             <p style="margin:0; font-size:12.5px; color:var(--muted);">
-              Try the interactive D3-zoom map frame right here — <strong>click any region on the map</strong> to expand brief country facts, or download the Android app to play full scored quizzes &amp; 1v1 Live Duels.
+              Inspect how the app renders country silhouettes and brief geography facts (non-playable visual preview) — <strong>click a silhouette</strong> to view country details, or download the Android app to play scored quizzes &amp; 1v1 Live Duels.
             </p>
           </div>
           <span id="geo-map-gesture-status" class="geo-preview-gesture-pill" aria-live="polite">🤏 Pinch to Zoom · ✌️ Two-Finger Pan</span>
@@ -2749,8 +2767,7 @@
             aria-label="Enable 2.5D auto-rotate preview"
             data-rotate-state="off"
           >⟳ Auto-Rotate</button>
-          <canvas id="geo-map-confetti-canvas" class="geo-map-confetti-canvas" aria-hidden="true"></canvas>
-          <svg id="geo-map-svg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive vector map silhouette preview">
+          <svg id="geo-map-svg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Read-only vector map silhouette showcase">
             <defs>
               <linearGradient id="geo-preview-terrain-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#63c39e"></stop>
@@ -4498,6 +4515,53 @@
         return BADGE_TIERS[0];
       }
 
+      var springBarStateMap = new WeakMap();
+      function animateSpringProgressBar(fillEl, targetPct) {
+        if (!fillEl) return;
+        var clamped = Math.max(0, Math.min(100, Number(targetPct) || 0));
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var prev = springBarStateMap.get(fillEl) || { value: parseFloat(fillEl.style.width) || 0, velocity: 0, rafId: 0 };
+        if (prev.rafId) {
+          cancelAnimationFrame(prev.rafId);
+          prev.rafId = 0;
+        }
+        if (reduceMotion || Math.abs(clamped - prev.value) < 0.25) {
+          fillEl.style.width = clamped + "%";
+          springBarStateMap.set(fillEl, { value: clamped, velocity: 0, rafId: 0 });
+          return;
+        }
+        if (clamped > prev.value + 0.5) {
+          fillEl.classList.remove("is-spring-pulse");
+          void fillEl.offsetWidth;
+          fillEl.classList.add("is-spring-pulse");
+        }
+        var stiffness = 175;
+        var damping = 20;
+        var lastTs = performance.now();
+        var state = { value: prev.value, velocity: prev.velocity, rafId: 0 };
+        springBarStateMap.set(fillEl, state);
+
+        function tick(now) {
+          var dt = Math.min(0.032, Math.max(0.004, (now - lastTs) / 1000));
+          lastTs = now;
+          var displacement = state.value - clamped;
+          var force = -stiffness * displacement - damping * state.velocity;
+          state.velocity += force * dt;
+          state.value += state.velocity * dt;
+          var visualPct = Math.max(0, Math.min(100, state.value));
+          fillEl.style.width = visualPct.toFixed(2) + "%";
+          if (Math.abs(clamped - state.value) < 0.15 && Math.abs(state.velocity) < 0.15) {
+            state.value = clamped;
+            state.velocity = 0;
+            state.rafId = 0;
+            fillEl.style.width = clamped + "%";
+            return;
+          }
+          state.rafId = requestAnimationFrame(tick);
+        }
+        state.rafId = requestAnimationFrame(tick);
+      }
+
       function updatePayoutCalculator() {
         if (!payoutCalcCoinsInput || !payoutCalcTierSelect || !payoutCalcRateInput) return;
         var rawCoins = Math.floor(Number(payoutCalcCoinsInput.value) || 0);
@@ -4527,7 +4591,7 @@
           payoutCalcProgressBarEl.setAttribute("aria-valuenow", String(pct));
         }
         if (payoutCalcProgressFillEl) {
-          payoutCalcProgressFillEl.style.width = pct + "%";
+          animateSpringProgressBar(payoutCalcProgressFillEl, pct);
           payoutCalcProgressFillEl.classList.toggle("is-eligible", eligible);
         }
         if (payoutCalcStatusEl) {
@@ -4590,7 +4654,7 @@
           badgeTierProgressbarEl.setAttribute("aria-valuenow", String(pct));
         }
         if (badgeTierBarFillEl) {
-          badgeTierBarFillEl.style.width = pct + "%";
+          animateSpringProgressBar(badgeTierBarFillEl, pct);
         }
         if (badgeTierPayoutSummaryEl) {
           badgeTierPayoutSummaryEl.textContent = nextTier
@@ -6846,17 +6910,33 @@
           resetMapZoom(false);
         }
 
-        function resetMapZoom(animate) {
+        function applyD3ZoomTransform(targetTransform, animate) {
+          var next = targetTransform || { k: 1, x: 0, y: 0 };
           if (d3SvgSelection && d3ZoomBehavior && window.d3 && window.d3.zoomIdentity) {
-            var identity = window.d3.zoomIdentity;
+            var d3Transform = window.d3.zoomIdentity.translate(next.x, next.y).scale(next.k);
             if (animate) {
-              d3SvgSelection.transition().duration(220).call(d3ZoomBehavior.transform, identity);
+              d3SvgSelection.transition().duration(220).call(d3ZoomBehavior.transform, d3Transform);
             } else {
-              d3SvgSelection.call(d3ZoomBehavior.transform, identity);
+              d3SvgSelection.call(d3ZoomBehavior.transform, d3Transform);
             }
           } else {
-            applyViewportTransform({ k: 1, x: 0, y: 0 });
+            applyViewportTransform(next);
           }
+        }
+
+        function resetMapZoom(animate) {
+          applyD3ZoomTransform({ k: 1, x: 0, y: 0 }, animate);
+        }
+
+        function autoPanCenterGeoMap() {
+          var focusScale = Math.max(1.35, Math.min(2.2, currentTransform.k > 1.1 ? currentTransform.k : 1.45));
+          var cx = VIEW_W / 2;
+          var cy = VIEW_H / 2;
+          applyD3ZoomTransform({
+            k: focusScale,
+            x: cx - cx * focusScale,
+            y: cy - cy * focusScale
+          }, true);
         }
 
         function stepMapZoom(factor) {
@@ -6984,7 +7064,7 @@
         if (zoomInBtn) zoomInBtn.addEventListener("click", function () { stepMapZoom(1.4); });
         if (zoomOutBtn) zoomOutBtn.addEventListener("click", function () { stepMapZoom(1 / 1.4); });
         if (zoomResetBtn) zoomResetBtn.addEventListener("click", function () { resetMapZoom(true); });
-        if (centerBtn) centerBtn.addEventListener("click", function () { resetMapZoom(true); });
+        if (centerBtn) centerBtn.addEventListener("click", function () { autoPanCenterGeoMap(); });
         if (factsCloseBtn) {
           factsCloseBtn.addEventListener("click", closeRegionFactsPanel);
         }
