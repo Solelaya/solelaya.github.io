@@ -18,16 +18,16 @@
   <meta property="og:site_name" content="Quizly: World Geography" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://solelaya.github.io/" />
-  <meta property="og:title" content="Quizly: World Geography — Official Android App, Free Draws &amp; FAQ" />
-  <meta property="og:description" content="Explore 10 World Geography quiz modes &amp; 1v1 Live Duels in the Android app. 18+ only · 100% free to play with automatic gameplay coins, 00:00 UTC Free-Entry Draws, and payouts via GCash, MariBank, Maya, Wise, and PayPal." />
+  <meta property="og:title" content="Quizly: World Geography — Official Android App, Skill Leaderboards &amp; FAQ" />
+  <meta property="og:description" content="Explore 10 World Geography quiz modes &amp; 1v1 Live Duels in the Android app. 18+ only · 100% free to play with skill-based coins, Top 10 Leaderboards, and payouts via GCash, MariBank, Maya, Wise, and PayPal." />
   <meta property="og:image" content="https://solelaya.github.io/og-image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="Quizly: World Geography stylized Earth globe with golden orbit ring and floating world flag ribbons" />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Quizly: World Geography — Official Android App, Free Draws &amp; FAQ" />
-  <meta name="twitter:description" content="18+ only · 100% free world geography trivia app with automatic gameplay coins, 00:00 UTC Free-Entry Draws, and transparent payouts via GCash, MariBank, Maya, Wise, and PayPal." />
+  <meta name="twitter:title" content="Quizly: World Geography — Official Android App, Skill Leaderboards &amp; FAQ" />
+  <meta name="twitter:description" content="18+ only · 100% free world geography trivia app with skill-based coins, Top 10 Weekly &amp; Monthly Leaderboards, and transparent payouts via GCash, MariBank, Maya, Wise, and PayPal." />
   <meta name="twitter:image" content="https://solelaya.github.io/og-image.jpg" />
   <meta name="twitter:image:alt" content="Quizly: World Geography stylized Earth globe with golden orbit ring and floating world flag ribbons" />
 
@@ -93,12 +93,34 @@
       gap: 14px;
       margin-bottom: 8px;
     }
+    .brand-logo-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
     .brand-logo {
       width: 48px;
       height: 48px;
       border-radius: 12px;
       flex-shrink: 0;
+      display: block;
     }
+    .brand-mission-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: #ef4444;
+      border: 2px solid #0b1220;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35);
+      pointer-events: none;
+    }
+    .brand-mission-dot[hidden] { display: none; }
     .share-controls {
       margin-left: auto;
       display: inline-flex;
@@ -2520,7 +2542,10 @@
     <header>
       <div class="badge">SOLELAYA DEV · OFFICIAL APP SITE</div>
       <div class="brand-row">
-        <img class="brand-logo" src="favicon.svg" alt="Quizly: World Geography emblem" width="48" height="48" />
+        <a id="brand-app-icon-link" class="brand-logo-wrap" href="#daily-mission-timer-bar" aria-label="Quizly: World Geography — 00:00 UTC Daily Mission available to claim" title="00:00 UTC Daily Mission available to claim">
+          <img class="brand-logo" src="favicon.svg" alt="Quizly: World Geography emblem" width="48" height="48" />
+          <span id="brand-mission-badge-dot" class="brand-mission-dot" aria-hidden="true"></span>
+        </a>
         <h1>Quizly: World Geography</h1>
         <div class="share-controls">
           <button type="button" id="web-theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle Light and Dark eye-comfort mode" aria-pressed="false">
@@ -2556,8 +2581,8 @@
         </div>
       </div>
       <p>
-        Official <strong>details-only companion portal &amp; guide</strong> for the <strong>Quizly: World Geography</strong> Android app (not playable in browser — play exclusively in the Android app). Explore all 10 geography quiz modes, 1v1 Live Geo Duels, 100% Free-Entry Prize Draws, and transparent cash payouts (GCash, MariBank, Maya, Wise, and PayPal).
-        <strong>18+ only · 100% free to play</strong> — zero deposits, zero coin-purchased tickets, and zero in-app purchases required.
+        Official <strong>details-only companion portal &amp; guide</strong> for the <strong>Quizly: World Geography</strong> Android app (not playable in browser — play exclusively in the Android app). Explore all 10 geography quiz modes, 1v1 Live Geo Duels, Top 10 Skill Leaderboards, and transparent cash payouts (GCash, MariBank, Maya, Wise, and PayPal).
+        <strong>18+ only · 100% free to play</strong> — zero deposits, zero chance-based cash draws, and zero in-app purchases required.
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 10px;">
         <a id="download-android-app-btn" class="btn" href="https://play.google.com/store/apps/details?id=com.aistudio.flagquiz.wvxrkm" target="_blank" rel="noopener noreferrer">
@@ -2569,10 +2594,10 @@
         <strong>Developer &amp; Review Contact:</strong>
         <a class="link" href="mailto:solelaya.dev@gmail.com">solelaya.dev@gmail.com</a>
       </p>
-      <div id="daily-mission-timer-bar" class="daily-mission-timer-bar" role="region" aria-label="Daily Mission and 00:00 UTC Prize Draw Countdown">
+      <div id="daily-mission-timer-bar" class="daily-mission-timer-bar" role="region" aria-label="Daily Mission and 00:00 UTC Reset Countdown">
         <div class="daily-mission-timer-left">
-          <span class="daily-mission-timer-kicker">⏱️ DAILY MISSION &amp; 00:00 UTC PRIZE DRAW RESET</span>
-          <span class="daily-mission-timer-sub">Open the Quizly Android app to play 3 daily quiz rounds, claim Energy Hearts &amp; enter Free Daily Draws before reset.</span>
+          <span class="daily-mission-timer-kicker">⏱️ DAILY MISSION &amp; 00:00 UTC ENERGY RESET</span>
+          <span class="daily-mission-timer-sub">Open the Quizly Android app to play daily quiz rounds, refill 5 Energy Hearts &amp; spin the Free Daily Item Wheel before reset.</span>
         </div>
         <div class="daily-mission-timer-right">
           <span id="daily-mission-countdown" class="daily-mission-countdown" aria-live="off">--:--:--</span>
@@ -2658,12 +2683,12 @@
           <p>Play 10 geography modes across Flags, 2.5D Maps, Capitals, Landmarks, Currencies &amp; Daily 10. Qualifying rounds credit Coins automatically — no ads required to earn.</p>
         </div>
         <div class="card">
-          <h3>2. Free Daily Draws (00:00 UTC)</h3>
-          <p>Prize draws are <strong>100% Free-Entry Only</strong> — earn free Ticket Tokens from quiz rounds or optional bonus entries. Zero coins spent, no purchase necessary.</p>
+          <h3>2. Free Daily Item Wheel (00:00 UTC)</h3>
+          <p>Spin once daily for <strong>non-cash in-app gameplay items only</strong> — Energy Hearts, 50:50 Lifelines, Weekly Streak Shield, or Explorer XP. Zero coins or cash from chance.</p>
         </div>
         <div class="card">
-          <h3>3. Weekly Leaderboard &amp; Global Payouts</h3>
-          <p>Climb the Global &amp; Weekly Top 5 Leaderboards, upgrade Badges from Bronze ($5 min) down to Platinum+ ($1 min on PH E-Wallets), and redeem via GCash, MariBank, Maya, Wise, or PayPal.</p>
+          <h3>3. Top 10 Skill Leaderboards &amp; Global Payouts</h3>
+          <p>Climb the Weekly ($1.25) &amp; Monthly Referral ($2.50) <strong>Top 10 Skill Leaderboards</strong>, upgrade Badges from Bronze ($5 min) down to Platinum+ ($1 min on PH E-Wallets), and redeem via GCash, MariBank, Maya, Wise, or PayPal.</p>
         </div>
       </div>
 
@@ -2678,7 +2703,7 @@
           <ul>
             <li>Progressive Easy → Medium → Hard lookalike flag mapping plus up to <strong>3.0x combo</strong> multipliers.</li>
             <li>Start every UTC day with <strong>5 free Energy Hearts</strong> (auto-refills to 5 at 00:00 UTC) and <strong>5 ❤️ lives</strong> per round.</li>
-            <li>Every qualifying round auto-credits Coins + <strong>1 Free Draw Ticket Token</strong> with instant sound feedback.</li>
+            <li>Every qualifying round auto-credits skill-earned Coins + Weekly Top 10 Leaderboard progress with instant sound feedback.</li>
           </ul>
         </article>
 
@@ -2836,7 +2861,7 @@
         <summary>1. Is Quizly: World Geography free to play? Are any purchases or deposits required?</summary>
         <div class="faq-answer">
           <p>
-            <strong>Yes — 100% free to play.</strong> There are no deposits, no entry fees, no in-app purchases, and no gambling or wagering mechanics. Coins, Draw Ticket Tokens, and Leaderboard prizes are earned strictly through trivia skill, daily check-ins, and gameplay missions funded by standard advertising revenue.
+            <strong>Yes — 100% free to play.</strong> There are no deposits, no entry fees, no in-app purchases, and no gambling, sweepstakes, or chance-based cash draws. Coins and Top 10 Leaderboard prizes are earned strictly through trivia skill, daily check-ins, and gameplay missions funded by standard advertising revenue.
           </p>
         </div>
       </details>
@@ -2846,10 +2871,10 @@
         <div class="faq-answer">
           <p>Coins convert transparently inside the Cashout Wallet at <strong>100,000 Coins = $1.00 USD</strong> and are calibrated by region so rewards remain sustainable long term. Players earn Coins automatically from gameplay through:</p>
           <ul>
-            <li><strong>10 Trivia Modes Across 4 Groups:</strong> World Flags (Classic, Reverse, 60s Blitz, Continent Tour), Geography &amp; Maps (2.5D Map Silhouettes + Philippines Pack), World Capitals, and World Challenges &amp; Trivia (Daily 10 World Challenge, 24 World Landmarks, and 38 Currencies &amp; Languages) with combo streak multipliers up to 3.0x and dynamic +35%/+75% difficulty rewards — round Coins and +1 free Draw Ticket Token are credited automatically at the end of every qualifying round (never locked behind ads).</li>
-            <li><strong>30-Day Daily Login Streak, Daily Mystery &amp; 24-Hour Missions:</strong> Progressive daily Coin check-ins (Day 1 to Day 30), Daily Geography Mystery Challenge (with 100 🪙 letter hints), 15-point Continent Mastery Badge bonuses, Daily Trivia Missions (resetting at <strong>00:00 UTC</strong>), Free Daily Wheel Spins, and the 5-Heart Finisher Chest.</li>
+            <li><strong>10 Trivia Modes Across 4 Groups:</strong> World Flags (Classic, Reverse, 60s Blitz, Continent Tour), Geography &amp; Maps (2.5D Map Silhouettes + Philippines Pack), World Capitals, and World Challenges &amp; Trivia (Daily 10 World Challenge, 24 World Landmarks, and 38 Currencies &amp; Languages) with combo streak multipliers up to 3.0x and dynamic +35%/+75% difficulty rewards — round Coins are credited automatically at the end of every qualifying round (never locked behind ads).</li>
+            <li><strong>30-Day Daily Login Streak, Daily Mystery &amp; 24-Hour Missions:</strong> Progressive daily Coin check-ins (Day 1 to Day 30), Daily Geography Mystery Challenge (with 100 🪙 letter hints), 15-point Continent Mastery Badge bonuses, Daily Trivia Missions (resetting at <strong>00:00 UTC</strong>), and the 5-Heart Finisher Chest. Plus a <strong>Free Daily Item Wheel</strong> awarding non-cash gameplay helpers only (Hearts, 50:50 Lifelines, Streak Shield, or XP).</li>
             <li><strong>Optional Gameplay-Only Rewarded Ads:</strong> Players may optionally watch a rewarded video ad strictly for non-monetary gameplay utilities: <strong>+1 Energy Heart + 1 bonus 50:50 Lifeline</strong> (0 cashable coins) or a <strong>Weekly Streak Shield</strong>.</li>
-            <li><strong>Public Monthly Pool, Weekly Leaderboard &amp; Funded Prize Draws:</strong> Qualifying quiz rounds count toward the Monthly Public Pool (20+ rounds/month) and Weekly Top 5 Leaderboard qualification (50+ played quizzes/week with 3+ correct answers/round). Funded Daily ($0.05 / 5,000 Coins), Weekly ($0.40), and Monthly ($2.00) prize draws settle transparently at <strong>00:00 UTC</strong> using a <strong>70% Most-Tickets + 30% Lucky-Random</strong> win rate.</li>
+            <li><strong>Top 10 Skill Leaderboards &amp; Monthly Public Pool:</strong> Qualifying quiz rounds count toward the Monthly Public Pool (20+ rounds/month), the <strong>Weekly Top 10 Skill Leaderboard ($1.25 / 125,000 Coins total pool</strong>, 50+ played quizzes/week with 3+ correct answers/round), and the <strong>Monthly Referral Top 10 Leaderboard ($2.50 / 250,000 Coins total pool)</strong>.</li>
           </ul>
         </div>
       </details>
@@ -2916,10 +2941,10 @@
       </details>
 
       <details class="faq-item">
-        <summary>7. How do I know if I won a Prize Draw, Leaderboard reward, or Monthly Pool payout?</summary>
+        <summary>7. How do I know if I won a Top 10 Leaderboard reward or Monthly Pool payout?</summary>
         <div class="faq-answer">
           <p>
-            Tap the <strong>Notification Bell 🔔</strong> in the top-right corner of the Home screen anytime to see your full alert inbox — including Prize Draw wins &amp; ticket numbers, Weekly ($1.00) &amp; Monthly Referral ($2.00) Top 5 Leaderboard notifications, your Monthly Public Pool earnings breakdown, payout status updates, and app announcements.
+            Tap the <strong>Notification Bell 🔔</strong> in the top-right corner of the Home screen anytime to see your full alert inbox — including Weekly ($1.25) &amp; Monthly Referral ($2.50) <strong>Top 10 Skill Leaderboard</strong> notifications, your Monthly Public Pool earnings breakdown, payout status updates, and app announcements.
           </p>
         </div>
       </details>
@@ -2952,7 +2977,7 @@
             "name": "Is Quizly: World Geography free to play? Are any purchases or deposits required?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — Quizly: World Geography is 100% free to play. There are no deposits, no entry fees, no in-app purchases, and no gambling or wagering mechanics. Coins, Draw Ticket Tokens, and Leaderboard prizes are earned strictly through trivia skill, daily check-ins, and gameplay missions funded by standard advertising revenue."
+              "text": "Yes — Quizly: World Geography is 100% free to play. There are no deposits, no entry fees, no in-app purchases, and no gambling, sweepstakes, or chance-based cash draws. Coins and Top 10 Leaderboard prizes are earned strictly through trivia skill, daily check-ins, and gameplay missions funded by standard advertising revenue."
             }
           },
           {
@@ -2960,7 +2985,7 @@
             "name": "How do players earn Coins every day, and what is a Coin worth?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Coins convert inside the Cashout Wallet at 100,000 Coins = $1.00 USD and are calibrated by region. Players earn Coins automatically through 7 trivia modes across Flags (Classic, Reverse, 60s Blitz, Continent Tour), Geography Maps (2.5D Silhouettes and Philippines Pack), and World Capitals, plus the 30-Day Daily Login Streak, Daily Geography Mystery, 15-point Continent Mastery Badges, 24-hour Daily Missions resetting at 00:00 UTC, Free Daily Wheel Spins, the 5-Heart Finisher Chest, Weekly Top 5 Leaderboards, and funded Daily ($0.05), Weekly ($0.40), and Monthly ($2.00) draws. Optional rewarded ads grant gameplay-only utilities (+1 Energy Heart + 1 bonus 50:50 lifeline, or Weekly Streak Shield) and zero cashable coins."
+              "text": "Coins convert inside the Cashout Wallet at 100,000 Coins = $1.00 USD and are calibrated by region. Players earn Coins automatically through 10 trivia modes across World Flags, Geography Maps (2.5D Silhouettes and Philippines Pack), World Capitals, Daily 10, World Landmarks, and Currencies & Languages, plus the 30-Day Daily Login Streak, Daily Geography Mystery, 15-point Continent Mastery Badges, 24-hour Daily Missions resetting at 00:00 UTC, the 5-Heart Finisher Chest, Weekly Top 10 ($1.25) and Monthly Referral Top 10 ($2.50) Skill Leaderboards, and the Monthly Public Pool. The Free Daily Item Wheel and optional rewarded ads grant gameplay-only utilities (Hearts, 50:50 Lifelines, Streak Shield, or XP) and zero cashable coins."
             }
           },
           {
@@ -2997,10 +3022,10 @@
           },
           {
             "@type": "Question",
-            "name": "How do I know if I won a Prize Draw, Leaderboard reward, or Monthly Pool payout?",
+            "name": "How do I know if I won a Top 10 Leaderboard reward or Monthly Pool payout?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Open the Notification Bell inbox in the top-right corner of the Home screen anytime to see Prize Draw wins and ticket numbers, Weekly ($1.00) and Monthly Referral ($2.00) Top 5 Leaderboard awards, Monthly Public Pool breakdowns, payout status updates, and app announcements."
+              "text": "Open the Notification Bell inbox in the top-right corner of the Home screen anytime to see Weekly ($1.25) and Monthly Referral ($2.50) Top 10 Skill Leaderboard awards, Monthly Public Pool breakdowns, payout status updates, and app announcements."
             }
           },
           {
@@ -3121,7 +3146,7 @@
       <div id="payout-calculator-card" class="payout-calc-card" aria-label="Payout Calculator utility">
         <div class="payout-calc-head">
           <span class="payout-calc-title">🧮 Quick Payout Calculator (100,000 Coins = $1.00 USD · 0% Fee)</span>
-          <span id="payout-calc-rate-badge" class="payout-calc-rate-note">1 USD ≈ ₱58.00 PHP</span>
+          <span id="payout-calc-rate-badge" class="payout-calc-rate-note">Fixed Rate: 1 USD = ₱58.00 PHP</span>
         </div>
         <div class="payout-calc-controls">
           <div class="payout-calc-field">
@@ -3210,6 +3235,10 @@
               <div class="referral-stat-label">Total Coins Redeemed</div>
               <div id="wd-stat-coins" class="referral-stat-value" style="color:#38bdf8;">0 Coins</div>
             </div>
+            <div class="referral-stat-box">
+              <div class="referral-stat-label">Daily Login Streak</div>
+              <div id="wd-stat-streak" class="referral-stat-value" style="color:#fbbf24;">🔥 1 Day</div>
+            </div>
           </div>
 
           <div id="withdrawal-sparkline-card" class="wd-sparkline-card" aria-labelledby="wd-sparkline-heading">
@@ -3224,18 +3253,39 @@
             </div>
           </div>
 
-          <details id="withdrawal-earnings-details" class="wd-earnings-details">
-            <summary class="wd-earnings-details-summary">📈 View Full Cumulative Earnings Analytics (Recharts)</summary>
+          <div id="withdrawal-gateway-bar-card" class="wd-earnings-chart-card" aria-labelledby="wd-gateway-bar-heading">
+            <div class="wd-earnings-chart-head">
+              <div>
+                <div class="wd-earnings-chart-kicker">RECHARTS GATEWAY ANALYTICS · FIRESTORE LIVE</div>
+                <h3 id="wd-gateway-bar-heading" class="wd-earnings-chart-title">Payout Distribution by Currency Gateway</h3>
+                <p class="wd-earnings-chart-sub">Total USD payout distribution across GCash, Maya, MariBank, Wise, PayPal, and Crypto gateways. Click any bar or chip to filter your withdrawal table below.</p>
+              </div>
+              <span id="wd-gateway-bar-pill" class="cloud-sync-pill is-active">0 Gateways</span>
+            </div>
+            <div id="withdrawal-gateway-bar-recharts" class="wd-recharts-canvas" role="img" aria-label="Recharts bar chart showing payout distribution across currency gateways such as GCash, Maya, and PayPal" hidden></div>
+            <div id="withdrawal-gateway-filter-chips" class="withdrawal-filter-row" role="group" aria-label="Filter withdrawal history by payout gateway" style="margin-top:10px;" hidden></div>
+            <div id="withdrawal-gateway-bar-empty" class="wd-recharts-empty">
+              Submit cashouts via GCash, Maya, PayPal, Wise, or MariBank in the Quizly Android app to compare your gateway distribution here.
+            </div>
+          </div>
+
+          <details id="withdrawal-earnings-details" class="wd-earnings-details" open>
+            <summary class="wd-earnings-details-summary">📈 Cumulative Earnings Growth Over Time (USD · Recharts)</summary>
             <div id="withdrawal-earnings-chart-card" class="wd-earnings-chart-card" aria-labelledby="wd-earnings-chart-heading">
               <div class="wd-earnings-chart-head">
                 <div>
                   <div class="wd-earnings-chart-kicker">RECHARTS EARNINGS ANALYTICS · FIRESTORE LIVE</div>
-                  <h3 id="wd-earnings-chart-heading" class="wd-earnings-chart-title">Earnings Growth Over Time</h3>
+                  <h3 id="wd-earnings-chart-heading" class="wd-earnings-chart-title">Cumulative Earnings Growth Over Time (USD)</h3>
                   <p class="wd-earnings-chart-sub">Cumulative USD earnings trajectory built from your authenticated Firestore <code>withdrawal_requests</code> history (excludes declined requests).</p>
                 </div>
                 <span id="wd-earnings-chart-pill" class="cloud-sync-pill is-active">$0.00 Total</span>
               </div>
-              <div id="withdrawal-earnings-recharts" class="wd-recharts-canvas" role="img" aria-label="Recharts line chart plotting cumulative withdrawal earnings growth over time in USD" hidden></div>
+              <div id="withdrawal-earnings-tf-row" class="withdrawal-filter-row" role="group" aria-label="Select cumulative earnings timeframe" style="margin-bottom:10px;">
+                <button type="button" class="winners-sort-btn" data-earnings-tf="30D" aria-pressed="false">30D</button>
+                <button type="button" class="winners-sort-btn" data-earnings-tf="6M" aria-pressed="false">6M</button>
+                <button type="button" class="winners-sort-btn is-active" data-earnings-tf="ALL" aria-pressed="true">All</button>
+              </div>
+              <div id="withdrawal-earnings-recharts" class="wd-recharts-canvas" role="img" aria-label="Recharts area chart plotting cumulative withdrawal earnings growth over time in USD" hidden></div>
               <div id="withdrawal-earnings-chart-empty" class="wd-recharts-empty">
                 Submit your first cashout in the Quizly Android app to visualize your cumulative USD earnings growth curve here.
               </div>
@@ -3381,13 +3431,13 @@
     <section id="recent-winners" class="winners-section" aria-labelledby="recent-winners-heading">
       <div class="winners-header">
         <div>
-          <div class="badge">VERIFIED PUBLIC POOL LEDGER</div>
-          <h2 id="recent-winners-heading">Recent Winners (Last 5 Public Pool Payouts)</h2>
+          <div class="badge">VERIFIED SKILL LEADERBOARD &amp; POOL LEDGER</div>
+          <h2 id="recent-winners-heading">Recent Winners (Verified Leaderboard &amp; Pool Payouts)</h2>
           <p style="margin:0; font-size:13px;">
-            Live transparency ledger showing the last 5 verified Public Pool &amp; Draw winners and payout amounts settled at <strong>00:00 UTC</strong>.
+            Live transparency ledger showing verified Weekly Top 10 ($1.25), Monthly Referral Top 10 ($2.50), and Monthly Public Pool coin rewards settled transparently at <strong>00:00 UTC</strong>.
           </p>
           <div id="recent-winners-threshold-pill" class="winners-threshold-pill">
-            ⏳ Minimum 10 Daily · 15 Weekly · 25 Monthly unique players per 00:00 UTC draw · Below minimum shows "Waiting for more players" &amp; rolls tickets over safely
+            🏆 100% Skill-Based Top 10 Weekly ($1.25) &amp; Monthly Referral ($2.50) Pools · Zero chance-based cash draws
           </div>
         </div>
         <div class="winners-controls" role="group" aria-label="Sort recent winners">
@@ -3399,15 +3449,15 @@
       <div id="recent-winners-3d-reveal-stage" class="winners-3d-stage" aria-live="polite">
         <div id="recent-winners-3d-card" class="winners-3d-card">
           <div class="winners-3d-face winners-3d-front">
-            <div class="winners-3d-eyebrow">🎲 00:00 UTC PRIZE DRAW VAULT</div>
-            <div class="winners-3d-title">Unlocking Verified Draw Results…</div>
-            <div class="winners-3d-sub">Tiered 10 Daily · 15 Weekly · 25 Monthly minimum · Transparent coin payouts</div>
+            <div class="winners-3d-eyebrow">🏆 00:00 UTC SKILL LEADERBOARD VAULT</div>
+            <div class="winners-3d-title">Unlocking Verified Leaderboard Results…</div>
+            <div class="winners-3d-sub">Top 10 Weekly ($1.25) · Top 10 Monthly Referral ($2.50) · Transparent coin payouts</div>
           </div>
           <div class="winners-3d-face winners-3d-back">
             <div>
-              <div id="winners-3d-back-eyebrow" class="winners-3d-eyebrow">00:00 UTC DRAW · 10D / 15W / 25M THRESHOLD</div>
-              <div id="winners-3d-back-title" class="winners-3d-title">⏳ Waiting for more players (10 Daily · 15 Weekly · 25 Monthly min)</div>
-              <div id="winners-3d-back-sub" class="winners-3d-sub">Tickets &amp; prize pool roll over intact to the next 00:00 UTC draw until the minimum unique players join.</div>
+              <div id="winners-3d-back-eyebrow" class="winners-3d-eyebrow">00:00 UTC SKILL LEADERBOARD SETTLEMENT</div>
+              <div id="winners-3d-back-title" class="winners-3d-title">🏆 Weekly &amp; Monthly Top 10 Skill Cycle Active</div>
+              <div id="winners-3d-back-sub" class="winners-3d-sub">Play qualifying geography quizzes in the Android app to rank inside the Top 10 and earn coin rewards.</div>
             </div>
           </div>
         </div>
@@ -3417,13 +3467,13 @@
       </div>
       <ol id="recent-winners-list" class="winners-list" aria-live="polite">
         <li class="winners-empty">
-          <strong>Launch Cycle Open — Waiting for more players (10 Daily · 15 Weekly · 25 Monthly min):</strong> No mock or placeholder winners are ever shown here. As soon as a funded 00:00 UTC Draw reaches its minimum unique player threshold and settles, the last 5 verified usernames and payout amounts appear here automatically.
+          <strong>Skill Leaderboard Cycle Open:</strong> No mock or placeholder winners are ever shown here. As soon as a Weekly Top 10, Monthly Referral Top 10, or Monthly Public Pool cycle settles at 00:00 UTC, verified usernames and coin rewards appear here automatically.
         </li>
       </ol>
     </section>
 
     <footer>
-      Sponsored &amp; maintained solely by Solelaya Dev (solelaya.dev@gmail.com). Google LLC is not a sponsor of, nor affiliated with, any draw, leaderboard, or prize in this app.
+      Sponsored &amp; maintained solely by Solelaya Dev (solelaya.dev@gmail.com). Google LLC is not a sponsor of, nor affiliated with, any leaderboard or prize in this app.
     </footer>
   </div>
 
@@ -4180,7 +4230,28 @@
 
       var dailyMissionCountdownEl = document.getElementById("daily-mission-countdown");
       var dailyMissionUtcDateEl = document.getElementById("daily-mission-utc-date");
+      var brandMissionBadgeDotEl = document.getElementById("brand-mission-badge-dot");
+      var brandAppIconLinkEl = document.getElementById("brand-app-icon-link");
       var lastCountdownUtcDate = "";
+      var lastKnownClaimedUtcDate = "";
+
+      function updateBrandDailyMissionBadge(claimedUtcDate) {
+        if (typeof claimedUtcDate === "string") {
+          lastKnownClaimedUtcDate = claimedUtcDate.trim();
+        }
+        var todayUtc = new Date().toISOString().slice(0, 10);
+        var isClaimable = lastKnownClaimedUtcDate !== todayUtc;
+        if (brandMissionBadgeDotEl) {
+          brandMissionBadgeDotEl.hidden = !isClaimable;
+        }
+        if (brandAppIconLinkEl) {
+          var label = isClaimable
+            ? "Quizly: World Geography — 00:00 UTC Daily Mission available to claim"
+            : "Quizly: World Geography — Today's 00:00 UTC Daily Mission claimed";
+          brandAppIconLinkEl.setAttribute("aria-label", label);
+          brandAppIconLinkEl.setAttribute("title", label);
+        }
+      }
 
       function padTwo(num) {
         return num < 10 ? "0" + num : String(num);
@@ -4206,6 +4277,7 @@
           dailyMissionUtcDateEl.textContent = utcDateKey + " · 00:00 UTC Reset";
         }
         if (lastCountdownUtcDate && lastCountdownUtcDate !== utcDateKey) {
+          updateBrandDailyMissionBadge();
           if (typeof window.__quizlyOnUtcMidnightRollover === "function") {
             window.__quizlyOnUtcMidnightRollover();
           }
@@ -4213,6 +4285,7 @@
         lastCountdownUtcDate = utcDateKey;
       }
 
+      updateBrandDailyMissionBadge("");
       updateDailyMissionCountdown();
       window.setInterval(updateDailyMissionCountdown, 1000);
 
@@ -4569,14 +4642,17 @@
         var rawRate = Number(payoutCalcRateInput.value);
         var phpRate = (!isNaN(rawRate) && rawRate >= 40 && rawRate <= 90) ? rawRate : DEFAULT_PHP_PER_USD;
         var tier = findBadgeTierByName(payoutCalcTierSelect.value);
-        var usd = coins / COINS_PER_USD;
-        var php = usd * phpRate;
-        var minCoins = tier.minCashoutUsd * COINS_PER_USD;
+        var rateCentavos = Math.round(phpRate * 100);
+        var usdCents = Math.round((coins * 100) / COINS_PER_USD);
+        var usd = usdCents / 100;
+        var phpCentavos = Math.round((coins * rateCentavos) / COINS_PER_USD);
+        var php = phpCentavos / 100;
+        var minCoins = Math.round(tier.minCashoutUsd * COINS_PER_USD);
         var eligible = coins >= minCoins;
         var pct = minCoins > 0 ? Math.max(0, Math.min(100, Math.round((coins / minCoins) * 100))) : 100;
 
         if (payoutCalcRateBadgeEl) {
-          payoutCalcRateBadgeEl.textContent = "1 USD ≈ ₱" + phpRate.toFixed(2) + " PHP";
+          payoutCalcRateBadgeEl.textContent = "Fixed Rate: 1 USD = ₱" + (rateCentavos / 100).toFixed(2) + " PHP";
         }
         if (payoutCalcUsdEl) {
           payoutCalcUsdEl.textContent = "$" + usd.toFixed(2) + " USD";
@@ -4917,7 +4993,7 @@
       var activeGeoLeaderboardDiff = "ALL";
       var activeGeoLeaderboardSort = "SCORE";
 
-      function buildLeaderboardRankShareText(item, rankNum) {
+      function buildLeaderboardRankShareText(item, rankNum, isCurrentUserEntry) {
         var nameLabel = (item && typeof item.username === "string" && item.username.trim())
           ? item.username.trim().slice(0, 40)
           : "Quizly Explorer";
@@ -4925,15 +5001,17 @@
         var streakVal = Math.max(0, Math.floor(Number(item && item.bestStreak) || 0));
         var diffUpper = (item && typeof item.difficulty === "string" && item.difficulty.trim())
           ? item.difficulty.trim().toUpperCase()
-          : "GEO";
+          : "EASY";
         var medal = rankNum === 1 ? "🥇" : rankNum === 2 ? "🥈" : rankNum === 3 ? "🥉" : "🌍";
-        var streakPart = streakVal >= 3 ? (" · Best Streak: 🔥" + streakVal) : "";
-        var shareUrl = (window.location && window.location.origin ? (window.location.origin + window.location.pathname) : "https://quizly-hub.web.app/") + "#global-geo-leaderboard";
+        var streakPart = streakVal > 0 ? (" · 🔥 Streak: " + streakVal) : "";
+        var shareUrl = (window.location && window.location.origin ? (window.location.origin + window.location.pathname) : "https://solelaya.github.io/") + "#global-geo-leaderboard";
+        var headline = isCurrentUserEntry
+          ? (medal + " Ranked #" + rankNum + " on the Quizly Global Geography Leaderboard!")
+          : (medal + " Ranked #" + rankNum + " on the Quizly Global Geography Leaderboard: " + nameLabel + "!");
         return {
           title: "Quizly Global Geography Leaderboard · Rank #" + rankNum,
           url: shareUrl,
-          text: medal + " Ranked #" + rankNum + " on the Quizly Global Geography Leaderboard! " +
-            nameLabel + " scored " + scoreVal.toLocaleString("en-US") + " pts (" + diffUpper + streakPart + "). Can you beat this 2.5D map score? " + shareUrl
+          text: headline + " Score: " + scoreVal.toLocaleString("en-US") + " pts" + streakPart + " · " + diffUpper + " Tier. Can you beat this Geography Quiz rank? " + shareUrl
         };
       }
 
@@ -5008,8 +5086,8 @@
         });
       }
 
-      function shareGeoLeaderboardEntry(item, rankNum) {
-        var payload = buildLeaderboardRankShareText(item, rankNum);
+      function shareGeoLeaderboardEntry(item, rankNum, isCurrentUserEntry) {
+        var payload = buildLeaderboardRankShareText(item, rankNum, !!isCurrentUserEntry);
         activeLbSharePayload = payload;
         if (lbShareModalEl) {
           if (lbShareModalTitleEl) lbShareModalTitleEl.textContent = "Share Leaderboard Rank #" + rankNum;
@@ -5134,14 +5212,20 @@
               scoreEl.textContent = "🌍 " + scoreVal.toLocaleString("en-US") + (scoreVal === 1 ? " Pt" : " Pts");
             }
 
+            var isCurrentUserEntry = !!(firebaseBridge && firebaseBridge.user && entryItem && entryItem.uid && firebaseBridge.user.uid === entryItem.uid);
             var shareBtn = document.createElement("button");
             shareBtn.type = "button";
             shareBtn.className = "geo-lb-share-btn";
             shareBtn.setAttribute("data-share-rank", String(rankNumber));
-            shareBtn.setAttribute("aria-label", "Share Rank #" + rankNumber + " (" + entryItem.username.trim().slice(0, 40) + ") on social media");
-            shareBtn.textContent = "↗ Share";
+            shareBtn.setAttribute(
+              "aria-label",
+              isCurrentUserEntry
+                ? ("Share My Rank #" + rankNumber + " with score, streak, and difficulty tier")
+                : ("Share Rank #" + rankNumber + " (" + entryItem.username.trim().slice(0, 40) + ") on social media")
+            );
+            shareBtn.textContent = isCurrentUserEntry ? "↗ Share My Rank" : "↗ Share";
             shareBtn.addEventListener("click", function () {
-              shareGeoLeaderboardEntry(entryItem, rankNumber);
+              shareGeoLeaderboardEntry(entryItem, rankNumber, isCurrentUserEntry);
             });
 
             rightWrap.appendChild(scoreEl);
@@ -5321,6 +5405,7 @@
               payoutCalcCoinsInput.value = String(firebaseBridge.profileCoins);
             }
             renderBadgeTierProgress(firebaseBridge.totalCashedOutUsd);
+            calculateAndStoreDailyLoginStreak(user, data);
             var syncedCode = sanitizeReferralCode(data && data.referralCode);
             if (syncedCode) {
               try {
@@ -5330,9 +5415,11 @@
             updateYourImpactStrip(readImpactScore());
           } else {
             renderBadgeTierProgress(0);
+            renderWithdrawalDailyStreak(1);
           }
         }).catch(function () {
           renderBadgeTierProgress(0);
+          renderWithdrawalDailyStreak(1);
         });
 
         fs.getDocs(referralsCol).then(function (snap) {
@@ -5403,12 +5490,309 @@
       var withdrawalEarningsChartEl = document.getElementById("withdrawal-earnings-recharts");
       var withdrawalEarningsChartEmptyEl = document.getElementById("withdrawal-earnings-chart-empty");
       var withdrawalEarningsChartPillEl = document.getElementById("wd-earnings-chart-pill");
+      var withdrawalEarningsTfRowEl = document.getElementById("withdrawal-earnings-tf-row");
+      var withdrawalEarningsTimeframe = "ALL";
       var withdrawalRechartsRoot = null;
       var withdrawalSparklineEl = document.getElementById("withdrawal-sparkline-recharts");
       var withdrawalSparklineEmptyEl = document.getElementById("withdrawal-sparkline-empty");
       var withdrawalSparklineTotalEl = document.getElementById("wd-sparkline-total");
       var withdrawalSparklineSubEl = document.getElementById("wd-sparkline-sub");
       var withdrawalSparklineRoot = null;
+      var withdrawalGatewayBarEl = document.getElementById("withdrawal-gateway-bar-recharts");
+      var withdrawalGatewayBarEmptyEl = document.getElementById("withdrawal-gateway-bar-empty");
+      var withdrawalGatewayBarPillEl = document.getElementById("wd-gateway-bar-pill");
+      var withdrawalGatewayFilterChipsEl = document.getElementById("withdrawal-gateway-filter-chips");
+      var withdrawalGatewayBarRoot = null;
+      var withdrawalFilterGateway = "ALL";
+      var wdStatStreakEl = document.getElementById("wd-stat-streak");
+
+      function formatUtcDateKey(dateObj) {
+        var d = dateObj instanceof Date ? dateObj : new Date();
+        return d.getUTCFullYear() + "-" +
+          String(d.getUTCMonth() + 1).padStart(2, "0") + "-" +
+          String(d.getUTCDate()).padStart(2, "0");
+      }
+
+      function parseUtcDayStartMs(dateKey) {
+        if (typeof dateKey !== "string") return NaN;
+        var parts = dateKey.trim().split("-");
+        if (parts.length !== 3) return NaN;
+        var y = parseInt(parts[0], 10);
+        var m = parseInt(parts[1], 10);
+        var day = parseInt(parts[2], 10);
+        if (isNaN(y) || isNaN(m) || isNaN(day) || m < 1 || m > 12 || day < 1 || day > 31) return NaN;
+        return Date.UTC(y, m - 1, day);
+      }
+
+      function renderWithdrawalDailyStreak(streakDays) {
+        var safeDays = Math.max(1, Math.floor(Number(streakDays) || 1));
+        firebaseBridge.dailyLoginStreak = safeDays;
+        if (wdStatStreakEl) {
+          wdStatStreakEl.textContent = "🔥 " + safeDays + (safeDays === 1 ? " Day" : " Days");
+        }
+      }
+
+      function calculateAndStoreDailyLoginStreak(user, profileData) {
+        var currentStreak = Math.max(1, Math.floor(Number(profileData && profileData.dailyLoginStreak) || 1));
+        var lastLoginDate = (profileData && typeof profileData.lastLoginDate === "string" && profileData.lastLoginDate.trim())
+          ? profileData.lastLoginDate.trim()
+          : ((profileData && typeof profileData.lastDailyClaimDate === "string") ? profileData.lastDailyClaimDate.trim() : "");
+        var todayUtc = formatUtcDateKey(new Date());
+
+        var nextStreak = currentStreak;
+        var shouldWrite = false;
+        if (!lastLoginDate) {
+          shouldWrite = true;
+        } else if (lastLoginDate !== todayUtc) {
+          var prevMs = parseUtcDayStartMs(lastLoginDate);
+          var todayMs = parseUtcDayStartMs(todayUtc);
+          if (!isNaN(prevMs) && !isNaN(todayMs)) {
+            var diffDays = Math.round((todayMs - prevMs) / 86400000);
+            if (diffDays === 1) {
+              nextStreak = currentStreak + 1;
+              shouldWrite = true;
+            } else if (diffDays > 1) {
+              nextStreak = 1;
+              shouldWrite = true;
+            }
+          }
+        }
+
+        renderWithdrawalDailyStreak(nextStreak);
+        updateBrandDailyMissionBadge(
+          (profileData && typeof profileData.lastDailyClaimDate === "string")
+            ? profileData.lastDailyClaimDate
+            : ""
+        );
+
+        if (shouldWrite && firebaseBridge.ready && firebaseBridge.db && firebaseBridge.sdk && user && user.uid) {
+          var fs = firebaseBridge.sdk;
+          var userRef = fs.doc(firebaseBridge.db, "users", user.uid);
+          if (typeof fs.updateDoc === "function" && typeof fs.serverTimestamp === "function") {
+            fs.updateDoc(userRef, {
+              dailyLoginStreak: nextStreak,
+              lastLoginDate: todayUtc,
+              updatedAt: fs.serverTimestamp()
+            }).catch(function () {});
+          }
+        }
+        return nextStreak;
+      }
+
+      function normalizeGatewayLabel(rawMethod) {
+        var text = typeof rawMethod === "string" ? rawMethod.trim() : "";
+        if (!text) return "Other";
+        var lower = text.toLowerCase();
+        if (lower.indexOf("gcash") !== -1) return "GCash";
+        if (lower.indexOf("maya") !== -1 || lower.indexOf("paymaya") !== -1) return "Maya";
+        if (lower.indexOf("maribank") !== -1 || lower.indexOf("seabank") !== -1) return "MariBank";
+        if (lower.indexOf("paypal") !== -1) return "PayPal";
+        if (lower.indexOf("wise") !== -1) return "Wise";
+        if (lower.indexOf("usdt") !== -1) return "USDT";
+        if (lower.indexOf("usdc") !== -1) return "USDC";
+        if (lower.indexOf("ton") !== -1) return "TON";
+        return text.split("(")[0].trim().slice(0, 16) || "Other";
+      }
+
+      function gatewayBarColorHex(name) {
+        var lower = String(name || "").toLowerCase();
+        if (lower === "gcash") return "#38bdf8";
+        if (lower === "maya") return "#10b981";
+        if (lower === "paypal") return "#6366f1";
+        if (lower === "wise") return "#22c55e";
+        if (lower === "maribank") return "#f59e0b";
+        if (lower === "usdt") return "#14b8a6";
+        if (lower === "usdc") return "#3b82f6";
+        return "#a855f7";
+      }
+
+      function buildGatewayDistributionSeries(items) {
+        var byGateway = {};
+        var grandTotal = 0;
+        for (var i = 0; i < items.length; i++) {
+          var tx = items[i];
+          if (!tx || tx.status === "DECLINED") continue;
+          var usd = Math.max(0, Number(tx.usdAmount) || 0);
+          if (usd <= 0) continue;
+          var gw = normalizeGatewayLabel(tx.method);
+          if (!byGateway[gw]) {
+            byGateway[gw] = { gateway: gw, totalUsd: 0, completedUsd: 0, pendingUsd: 0, count: 0, color: gatewayBarColorHex(gw) };
+          }
+          byGateway[gw].totalUsd += usd;
+          if (tx.status === "COMPLETED") byGateway[gw].completedUsd += usd;
+          if (tx.status === "PENDING") byGateway[gw].pendingUsd += usd;
+          byGateway[gw].count += 1;
+          grandTotal += usd;
+        }
+        var rows = Object.keys(byGateway).map(function (k) {
+          var b = byGateway[k];
+          return {
+            gateway: b.gateway,
+            totalUsd: Number(b.totalUsd.toFixed(2)),
+            completedUsd: Number(b.completedUsd.toFixed(2)),
+            pendingUsd: Number(b.pendingUsd.toFixed(2)),
+            count: b.count,
+            sharePct: grandTotal > 0 ? Math.round((b.totalUsd / grandTotal) * 100) : 0,
+            color: b.color
+          };
+        });
+        rows.sort(function (a, b) { return b.totalUsd - a.totalUsd || b.count - a.count; });
+        return rows;
+      }
+
+      function renderGatewayFilterChips(series) {
+        if (!withdrawalGatewayFilterChipsEl) return;
+        clearChildren(withdrawalGatewayFilterChipsEl);
+        if (!Array.isArray(series) || series.length === 0) {
+          withdrawalGatewayFilterChipsEl.hidden = true;
+          return;
+        }
+        withdrawalGatewayFilterChipsEl.hidden = false;
+
+        var allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "winners-sort-btn" + (withdrawalFilterGateway === "ALL" ? " is-active" : "");
+        allBtn.setAttribute("data-gw-filter", "ALL");
+        allBtn.setAttribute("aria-pressed", withdrawalFilterGateway === "ALL" ? "true" : "false");
+        allBtn.textContent = "All Gateways";
+        allBtn.addEventListener("click", function () {
+          withdrawalFilterGateway = "ALL";
+          renderWithdrawalHistoryTable(withdrawalHistoryCache);
+        });
+        withdrawalGatewayFilterChipsEl.appendChild(allBtn);
+
+        for (var i = 0; i < series.length; i++) {
+          (function (entry) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            var isActive = withdrawalFilterGateway === entry.gateway;
+            btn.className = "winners-sort-btn" + (isActive ? " is-active" : "");
+            btn.setAttribute("data-gw-filter", entry.gateway);
+            btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+            btn.textContent = entry.gateway + " (" + entry.sharePct + "%)";
+            btn.addEventListener("click", function () {
+              withdrawalFilterGateway = isActive ? "ALL" : entry.gateway;
+              renderWithdrawalHistoryTable(withdrawalHistoryCache);
+            });
+            withdrawalGatewayFilterChipsEl.appendChild(btn);
+          })(series[i]);
+        }
+      }
+
+      function renderWithdrawalGatewayBarChart(items) {
+        var series = buildGatewayDistributionSeries(Array.isArray(items) ? items : []);
+        if (withdrawalFilterGateway !== "ALL") {
+          var exists = series.some(function (s) { return s.gateway === withdrawalFilterGateway; });
+          if (!exists) withdrawalFilterGateway = "ALL";
+        }
+        if (withdrawalGatewayBarPillEl) {
+          withdrawalGatewayBarPillEl.textContent = withdrawalFilterGateway === "ALL"
+            ? (series.length + (series.length === 1 ? " Gateway" : " Gateways"))
+            : ("Filtered: " + withdrawalFilterGateway);
+        }
+        renderGatewayFilterChips(series);
+        if (!withdrawalGatewayBarEl || !withdrawalGatewayBarEmptyEl) return;
+
+        if (series.length === 0) {
+          withdrawalGatewayBarEl.hidden = true;
+          withdrawalGatewayBarEmptyEl.hidden = false;
+          if (withdrawalGatewayBarRoot) {
+            withdrawalGatewayBarRoot.render(null);
+          }
+          return;
+        }
+
+        var ReactLib = window.React;
+        var ReactDOMLib = window.ReactDOM;
+        var RechartsLib = window.Recharts;
+        if (!ReactLib || !ReactDOMLib || !RechartsLib || !RechartsLib.BarChart || !RechartsLib.Bar || !RechartsLib.ResponsiveContainer) {
+          withdrawalGatewayBarEl.hidden = true;
+          withdrawalGatewayBarEmptyEl.hidden = false;
+          withdrawalGatewayBarEmptyEl.textContent = "Loading Recharts gateway distribution bar chart…";
+          return;
+        }
+
+        withdrawalGatewayBarEl.hidden = false;
+        withdrawalGatewayBarEmptyEl.hidden = true;
+
+        var h = ReactLib.createElement;
+        var ResponsiveContainer = RechartsLib.ResponsiveContainer;
+        var BarChart = RechartsLib.BarChart;
+        var Bar = RechartsLib.Bar;
+        var Cell = RechartsLib.Cell;
+        var XAxis = RechartsLib.XAxis;
+        var YAxis = RechartsLib.YAxis;
+        var CartesianGrid = RechartsLib.CartesianGrid;
+        var Tooltip = RechartsLib.Tooltip;
+
+        function CustomGatewayTooltip(props) {
+          if (!props || !props.active || !props.payload || !props.payload.length) return null;
+          var pt = props.payload[0] && props.payload[0].payload ? props.payload[0].payload : null;
+          if (!pt) return null;
+          return h(
+            "div",
+            { className: "wd-recharts-tooltip" },
+            h("div", { className: "wd-recharts-tooltip-title" }, pt.gateway + " (" + pt.sharePct + "% share)"),
+            h("div", { className: "wd-recharts-tooltip-row" }, "Total Requested: $" + pt.totalUsd.toFixed(2) + " USD"),
+            h("div", { className: "wd-recharts-tooltip-row" }, "Completed: $" + pt.completedUsd.toFixed(2) + " · Pending: $" + pt.pendingUsd.toFixed(2)),
+            h("div", { className: "wd-recharts-tooltip-row" }, pt.count + (pt.count === 1 ? " payout request · Click bar to filter" : " payout requests · Click bar to filter"))
+          );
+        }
+
+        var barChildren = Cell
+          ? series.map(function (entry, idx) {
+              var isDimmed = withdrawalFilterGateway !== "ALL" && withdrawalFilterGateway !== entry.gateway;
+              return h(Cell, {
+                key: "gw-cell-" + idx,
+                fill: entry.color,
+                fillOpacity: isDimmed ? 0.35 : 0.95,
+                cursor: "pointer"
+              });
+            })
+          : null;
+
+        var barChartTree = h(
+          ResponsiveContainer,
+          { width: "100%", height: 220 },
+          h(
+            BarChart,
+            { data: series, margin: { top: 10, right: 16, left: 0, bottom: 6 } },
+            h(CartesianGrid, { strokeDasharray: "3 3", stroke: "rgba(148, 163, 184, 0.16)" }),
+            h(XAxis, { dataKey: "gateway", stroke: "#94a3b8", tick: { fill: "#cbd5e1", fontSize: 12, fontWeight: 700 } }),
+            h(YAxis, {
+              stroke: "#94a3b8",
+              tick: { fill: "#94a3b8", fontSize: 11 },
+              tickFormatter: function (v) { return "$" + Number(v || 0).toFixed(0); }
+            }),
+            h(Tooltip, { content: h(CustomGatewayTooltip) }),
+            h(
+              Bar,
+              {
+                dataKey: "totalUsd",
+                name: "Total USD",
+                radius: [8, 8, 0, 0],
+                maxBarSize: 48,
+                onClick: function (barData) {
+                  var gw = barData && barData.gateway ? barData.gateway : null;
+                  if (!gw) return;
+                  withdrawalFilterGateway = withdrawalFilterGateway === gw ? "ALL" : gw;
+                  renderWithdrawalHistoryTable(withdrawalHistoryCache);
+                }
+              },
+              barChildren
+            )
+          )
+        );
+
+        if (typeof ReactDOMLib.createRoot === "function") {
+          if (!withdrawalGatewayBarRoot) {
+            withdrawalGatewayBarRoot = ReactDOMLib.createRoot(withdrawalGatewayBarEl);
+          }
+          withdrawalGatewayBarRoot.render(barChartTree);
+        } else if (typeof ReactDOMLib.render === "function") {
+          ReactDOMLib.render(barChartTree, withdrawalGatewayBarEl);
+        }
+      }
 
       function formatShortUtcLabel(millis, fallbackIndex) {
         if (!millis || millis <= 0) return "#" + (fallbackIndex + 1);
@@ -5421,10 +5805,21 @@
         }
       }
 
-      function buildWithdrawalEarningsSeries(items) {
+      function buildWithdrawalEarningsSeries(items, timeframe, nowMillis) {
         var list = Array.isArray(items) ? items : [];
+        var tf = timeframe || withdrawalEarningsTimeframe || "ALL";
+        var now = typeof nowMillis === "number" && nowMillis > 0 ? nowMillis : Date.now();
+        var cutoffMillis = null;
+        if (tf === "30D") cutoffMillis = now - 30 * 86400000;
+        else if (tf === "6M") cutoffMillis = now - 180 * 86400000;
+
         var qualifying = list.filter(function (row) {
-          return row && row.status !== "DECLINED" && Number(row.usdAmount) > 0;
+          if (!row || row.status === "DECLINED" || !(Number(row.usdAmount) > 0)) return false;
+          if (cutoffMillis !== null) {
+            var ts = Number(row.timestampMillis) || 0;
+            return ts > 0 && ts >= cutoffMillis;
+          }
+          return true;
         }).slice();
 
         qualifying.sort(function (a, b) {
@@ -5456,10 +5851,12 @@
       }
 
       function renderWithdrawalEarningsChart(items) {
-        var series = buildWithdrawalEarningsSeries(items);
+        var tf = withdrawalEarningsTimeframe || "ALL";
+        var series = buildWithdrawalEarningsSeries(items, tf);
         var latestTotal = series.length > 0 ? series[series.length - 1].cumulativeUsd : 0;
         if (withdrawalEarningsChartPillEl) {
-          withdrawalEarningsChartPillEl.textContent = "$" + latestTotal.toFixed(2) + " · " + series.length + (series.length === 1 ? " payout" : " payouts");
+          var tfLabel = tf === "ALL" ? "All" : tf;
+          withdrawalEarningsChartPillEl.textContent = "$" + latestTotal.toFixed(2) + " (" + tfLabel + ") · " + series.length + (series.length === 1 ? " payout" : " payouts");
         }
 
         if (!withdrawalEarningsChartEl || !withdrawalEarningsChartEmptyEl) return;
@@ -5467,7 +5864,9 @@
         if (series.length === 0) {
           withdrawalEarningsChartEl.hidden = true;
           withdrawalEarningsChartEmptyEl.hidden = false;
-          withdrawalEarningsChartEmptyEl.textContent = "Submit your first cashout in the Quizly Android app to visualize your cumulative USD earnings growth curve here.";
+          withdrawalEarningsChartEmptyEl.textContent = tf === "ALL"
+            ? "Submit your first cashout in the Quizly Android app to visualize your cumulative USD earnings growth curve here."
+            : "No payouts recorded in the " + tf + " window — select All to view full lifetime USD growth.";
           if (withdrawalRechartsRoot) {
             withdrawalRechartsRoot.render(null);
           }
@@ -5489,6 +5888,8 @@
 
         var h = ReactLib.createElement;
         var ResponsiveContainer = RechartsLib.ResponsiveContainer;
+        var AreaChart = RechartsLib.AreaChart;
+        var Area = RechartsLib.Area;
         var LineChart = RechartsLib.LineChart;
         var Line = RechartsLib.Line;
         var XAxis = RechartsLib.XAxis;
@@ -5512,43 +5913,87 @@
           );
         }
 
-        var chartTree = h(
-          ResponsiveContainer,
-          { width: "100%", height: 240 },
-          h(
-            LineChart,
-            { data: series, margin: { top: 10, right: 18, left: 2, bottom: 6 } },
-            h(CartesianGrid, { strokeDasharray: "3 3", stroke: "rgba(148, 163, 184, 0.18)" }),
-            h(XAxis, { dataKey: "dateLabel", stroke: "#94a3b8", tick: { fill: "#94a3b8", fontSize: 11 } }),
-            h(YAxis, {
-              stroke: "#94a3b8",
-              tick: { fill: "#94a3b8", fontSize: 11 },
-              tickFormatter: function (v) { return "$" + Number(v || 0).toFixed(2); },
-              width: 58
-            }),
-            h(Tooltip, { content: h(CustomEarningsTooltip) }),
-            h(Legend, { wrapperStyle: { fontSize: "11.5px", color: "#cbd5e1" } }),
-            h(Line, {
-              type: "monotone",
-              dataKey: "cumulativeUsd",
-              name: "Cumulative Earnings (USD)",
-              stroke: "#10b981",
-              strokeWidth: 2.8,
-              dot: { r: 4, fill: "#10b981", stroke: "#071226", strokeWidth: 1.5 },
-              activeDot: { r: 6, fill: "#34d399" }
-            }),
-            h(Line, {
-              type: "monotone",
-              dataKey: "completedUsd",
-              name: "Completed Paid (USD)",
-              stroke: "#38bdf8",
-              strokeWidth: 2.2,
-              strokeDasharray: "5 4",
-              dot: { r: 3.5, fill: "#38bdf8", stroke: "#071226", strokeWidth: 1.5 },
-              activeDot: { r: 5.5, fill: "#7dd3fc" }
-            })
-          )
-        );
+        var innerChart = AreaChart && Area
+          ? h(
+              AreaChart,
+              { data: series, margin: { top: 10, right: 18, left: 2, bottom: 6 } },
+              h(
+                "defs",
+                null,
+                h(
+                  "linearGradient",
+                  { id: "wdCumUsdGrad", x1: "0", y1: "0", x2: "0", y2: "1" },
+                  h("stop", { offset: "5%", stopColor: "#10b981", stopOpacity: 0.36 }),
+                  h("stop", { offset: "95%", stopColor: "#10b981", stopOpacity: 0.02 })
+                )
+              ),
+              h(CartesianGrid, { strokeDasharray: "3 3", stroke: "rgba(148, 163, 184, 0.18)" }),
+              h(XAxis, { dataKey: "dateLabel", stroke: "#94a3b8", tick: { fill: "#94a3b8", fontSize: 11 } }),
+              h(YAxis, {
+                stroke: "#94a3b8",
+                tick: { fill: "#94a3b8", fontSize: 11 },
+                tickFormatter: function (v) { return "$" + Number(v || 0).toFixed(2); },
+                width: 58
+              }),
+              h(Tooltip, { content: h(CustomEarningsTooltip) }),
+              h(Legend, { wrapperStyle: { fontSize: "11.5px", color: "#cbd5e1" } }),
+              h(Area, {
+                type: "monotone",
+                dataKey: "cumulativeUsd",
+                name: "Cumulative Earnings (USD)",
+                stroke: "#10b981",
+                strokeWidth: 2.8,
+                fill: "url(#wdCumUsdGrad)",
+                dot: { r: 4, fill: "#10b981", stroke: "#071226", strokeWidth: 1.5 },
+                activeDot: { r: 6, fill: "#34d399" }
+              }),
+              h(Area, {
+                type: "monotone",
+                dataKey: "completedUsd",
+                name: "Completed Paid (USD)",
+                stroke: "#38bdf8",
+                strokeWidth: 2.2,
+                strokeDasharray: "5 4",
+                fill: "transparent",
+                dot: { r: 3.5, fill: "#38bdf8", stroke: "#071226", strokeWidth: 1.5 },
+                activeDot: { r: 5.5, fill: "#7dd3fc" }
+              })
+            )
+          : h(
+              LineChart,
+              { data: series, margin: { top: 10, right: 18, left: 2, bottom: 6 } },
+              h(CartesianGrid, { strokeDasharray: "3 3", stroke: "rgba(148, 163, 184, 0.18)" }),
+              h(XAxis, { dataKey: "dateLabel", stroke: "#94a3b8", tick: { fill: "#94a3b8", fontSize: 11 } }),
+              h(YAxis, {
+                stroke: "#94a3b8",
+                tick: { fill: "#94a3b8", fontSize: 11 },
+                tickFormatter: function (v) { return "$" + Number(v || 0).toFixed(2); },
+                width: 58
+              }),
+              h(Tooltip, { content: h(CustomEarningsTooltip) }),
+              h(Legend, { wrapperStyle: { fontSize: "11.5px", color: "#cbd5e1" } }),
+              h(Line, {
+                type: "monotone",
+                dataKey: "cumulativeUsd",
+                name: "Cumulative Earnings (USD)",
+                stroke: "#10b981",
+                strokeWidth: 2.8,
+                dot: { r: 4, fill: "#10b981", stroke: "#071226", strokeWidth: 1.5 },
+                activeDot: { r: 6, fill: "#34d399" }
+              }),
+              h(Line, {
+                type: "monotone",
+                dataKey: "completedUsd",
+                name: "Completed Paid (USD)",
+                stroke: "#38bdf8",
+                strokeWidth: 2.2,
+                strokeDasharray: "5 4",
+                dot: { r: 3.5, fill: "#38bdf8", stroke: "#071226", strokeWidth: 1.5 },
+                activeDot: { r: 5.5, fill: "#7dd3fc" }
+              })
+            );
+
+        var chartTree = h(ResponsiveContainer, { width: "100%", height: 240 }, innerChart);
 
         if (typeof ReactDOMLib.createRoot === "function") {
           if (!withdrawalRechartsRoot) {
@@ -5692,8 +6137,10 @@
         if (withdrawalHistoryCache && withdrawalHistoryCache.length > 0) {
           renderWithdrawalEarningsChart(withdrawalHistoryCache);
           renderWithdrawalPayoutSparkline(withdrawalHistoryCache);
+          renderWithdrawalGatewayBarChart(withdrawalHistoryCache);
         } else {
           renderWithdrawalPayoutSparkline([]);
+          renderWithdrawalGatewayBarChart([]);
         }
       });
 
@@ -5716,11 +6163,15 @@
         if (wdStatCoinsEl) wdStatCoinsEl.textContent = totalCoins.toLocaleString("en-US") + " Coins";
 
         renderWithdrawalPayoutSparkline(allItems);
+        renderWithdrawalGatewayBarChart(allItems);
         renderWithdrawalEarningsChart(allItems);
 
-        var visible = withdrawalFilterStatus === "ALL"
+        var byStatus = withdrawalFilterStatus === "ALL"
           ? allItems
           : allItems.filter(function (item) { return item.status === withdrawalFilterStatus; });
+        var visible = withdrawalFilterGateway === "ALL"
+          ? byStatus
+          : byStatus.filter(function (item) { return normalizeGatewayLabel(item.method) === withdrawalFilterGateway; });
 
         clearChildren(withdrawalTbodyEl);
 
@@ -5728,9 +6179,10 @@
           var emptyTr = document.createElement("tr");
           var emptyTd = document.createElement("td");
           emptyTd.colSpan = 4;
+          var gwSuffix = withdrawalFilterGateway !== "ALL" ? (" for " + withdrawalFilterGateway) : "";
           emptyTd.textContent = allItems.length === 0
             ? "No withdrawal requests found for your account yet. Cash out inside the Quizly Android app (100,000 Coins = $1.00 USD) and your receipts will appear here automatically."
-            : "No " + withdrawalFilterStatus.toLowerCase() + " withdrawal requests match this filter.";
+            : "No " + withdrawalFilterStatus.toLowerCase() + " withdrawal requests" + gwSuffix + " match this filter.";
           emptyTr.appendChild(emptyTd);
           withdrawalTbodyEl.appendChild(emptyTr);
           return;
@@ -5918,6 +6370,7 @@
           withdrawalHistoryCache = [];
           coinHistoryCache = [];
           renderBadgeTierProgress(0);
+          renderWithdrawalDailyStreak(1);
           renderWithdrawalHistoryTable([]);
           renderCoinHistoryTable();
         }
@@ -6098,6 +6551,15 @@
           withdrawalFilterStatus = btn.getAttribute("data-wd-filter") || "ALL";
           setToggleButtonsState(wdFilterRowEl, "data-wd-filter", withdrawalFilterStatus);
           renderWithdrawalHistoryTable(withdrawalHistoryCache);
+        });
+      }
+      if (withdrawalEarningsTfRowEl) {
+        withdrawalEarningsTfRowEl.addEventListener("click", function (event) {
+          var btn = event.target.closest("[data-earnings-tf]");
+          if (!btn) return;
+          withdrawalEarningsTimeframe = btn.getAttribute("data-earnings-tf") || "ALL";
+          setToggleButtonsState(withdrawalEarningsTfRowEl, "data-earnings-tf", withdrawalEarningsTimeframe);
+          renderWithdrawalEarningsChart(withdrawalHistoryCache);
         });
       }
 
