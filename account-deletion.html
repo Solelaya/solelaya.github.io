@@ -247,7 +247,7 @@
 
       <h2 id="deletion-form">Option 2: Account Deletion Web Form (If You Uninstalled the App)</h2>
       <p>
-        Submit the form below using the Google email address linked to your Quizly account. Submitting sends an automated notification to our support team, logs your request status in our secure Firestore <code>deletion_requests</code> queue, and completes verification within <strong>7 business days</strong>.
+        Submit the form below using the Google email address linked to your Quizly account. When our automated Cloud Function endpoint is configured, your request is logged directly to our server queue; otherwise, the form prepares a pre-filled verification email to <strong>solelaya.dev@gmail.com</strong> with a reference ID so you can send it from your Google account email. Verified requests are processed within <strong>7 business days</strong>.
       </p>
 
       <form id="account-deletion-form" class="deletion-form" novalidate>
@@ -336,8 +336,8 @@
             <td>Permanently deleted with your account (or cleared individually when choosing Partial Deletion).</td>
           </tr>
           <tr>
-            <td><strong>Retention Exception</strong><br />De-identified payout accounting &amp; anti-fraud audit totals</td>
-            <td>Aggregated, non-identifiable financial/anti-fraud records may be retained for up to <strong>90 days</strong> where required for tax, payment dispute, or fraud-prevention compliance, with personal identifiers stripped.</td>
+            <td><strong>Retention Exception</strong><br />Immutable payout audit &amp; anti-fraud records</td>
+            <td>Completed or pending withdrawal audit records (transaction reference, payout amount, method, and status) are retained for up to <strong>90 days</strong> where required for tax, payment dispute, or anti-fraud compliance, even after your profile and gameplay data are deleted.</td>
           </tr>
         </tbody>
       </table>
@@ -374,9 +374,10 @@
         statusBox.hidden = false;
       }
 
-      function showTracker(refId, statusText) {
+      function showTracker(refId, statusText, channelLabel) {
         if (!trackerBox || !trackerRefEl || !trackerStatusEl) return;
-        trackerRefEl.textContent = "Reference ID: " + refId + " · Collection: deletion_requests";
+        var channel = channelLabel || "Email Draft (Not yet sent)";
+        trackerRefEl.textContent = "Reference ID: " + refId + " · Channel: " + channel;
         trackerStatusEl.textContent = "STATUS: " + statusText;
         trackerBox.hidden = false;
       }
@@ -507,12 +508,12 @@
                     throw new Error((result.data && result.data.error) || "Cloud Function rejected request");
                   }
                   var refId = result.data.referenceId || generateFallbackRefId();
-                  var reqStatus = result.data.status || "PENDING";
+                  var reqStatus = result.data.status || "RECEIVED BY SERVER";
                   buildFallbackEmailPayload(refId, email, username, scopeLabel, reason);
-                  showTracker(refId, reqStatus);
+                  showTracker(refId, reqStatus, "Server Queue (deletion_requests)");
                   showStatus(
                     result.data.message ||
-                      ("Request " + refId + " has been saved to deletion_requests (Status: " + reqStatus + ") and sent to Solelaya Dev support."),
+                      ("Server receipt confirmed: Request " + refId + " has been logged in our deletion queue (Status: " + reqStatus + ")."),
                     false
                   );
                 })
@@ -520,23 +521,23 @@
                   // Graceful fallback if Cloud Function is unreachable or not deployed yet
                   var fallbackRef = generateFallbackRefId();
                   var mailtoHref = buildFallbackEmailPayload(fallbackRef, email, username, scopeLabel, reason);
-                  showTracker(fallbackRef, "EMAIL FALLBACK READY");
+                  showTracker(fallbackRef, "EMAIL DRAFT CREATED (SEND TO SUBMIT)", "Direct Email to solelaya.dev@gmail.com");
                   showStatus(
-                    "Automated cloud queue is currently offline — Request " + fallbackRef +
-                    " has been prepared for direct email delivery to solelaya.dev@gmail.com. Use 'Open in Email App' or 'Copy Request Details' above.",
+                    "Email draft prepared (Ref: " + fallbackRef + "). No server request was created yet — please send the opened email from " +
+                    email + " to solelaya.dev@gmail.com, or tap 'Open in Email App' / 'Copy Request Details' above.",
                     false
                   );
                   try { window.location.href = mailtoHref; } catch (_) {}
                 });
             }
 
-            // Static hosting fallback when firebase-web-config.json / Cloud Function is not yet published
+            // Static hosting flow when optional Cloud Function endpoint is not configured
             var refId = generateFallbackRefId();
             var mailtoHref = buildFallbackEmailPayload(refId, email, username, scopeLabel, reason);
-            showTracker(refId, "READY TO SEND");
+            showTracker(refId, "EMAIL DRAFT CREATED (SEND TO SUBMIT)", "Direct Email to solelaya.dev@gmail.com");
             showStatus(
-              "Request " + refId + " prepared! Your email app should open automatically to send from " +
-              email + " to solelaya.dev@gmail.com (processed within 7 business days). If your email app did not open, use 'Open in Email App' or 'Copy Request Details' above.",
+              "Email draft prepared (Ref: " + refId + ")! Send the pre-filled email from " +
+              email + " to solelaya.dev@gmail.com to complete submission (processed within 7 business days). If your email app did not open, use 'Open in Email App' or 'Copy Request Details' above.",
               false
             );
             try { window.location.href = mailtoHref; } catch (_) {}
