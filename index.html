@@ -52,7 +52,7 @@
         "name": "How do players earn Coins every day, and what is a Coin worth?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Coins convert transparently inside the Cashout Wallet at 100,000 Coins = $1.00 USD and are calibrated by region so rewards remain sustainable long term. There is no hard daily coin cap; per-quiz Coins scale dynamically across the 30-tier daily ad schedule (1–10 ads: 100%, 11–20 ads: 60%, 21–30 ads: 30%, resetting at 00:00 UTC). Players earn Coins automatically through 10 trivia modes across World Flags, Geography & Maps (2.5D Map Silhouettes and Philippines Pack), World Capitals, Daily 10 World Challenge, World Landmarks, and Currencies & Languages, plus the 30-Day Daily Login Streak, Daily Geography Mystery, 15-point Continent Mastery Badges, 24-hour Daily Missions (requiring 3+ correct answers per qualifying round), the 5-Heart Finisher Chest, Weekly Top 10 ($1.25) and Monthly Referral Top 10 ($2.50) Skill Leaderboards, and the Monthly Public Pool. The Free Daily Item Wheel and optional rewarded ads grant gameplay-only utilities (Hearts, 50:50 Lifelines, Streak Shield, Free Mystery Hints, or Continent Mastery points) and zero cashable coins."
+          "text": "Coins convert transparently inside the Cashout Wallet at 100,000 Coins = $1.00 USD and are calibrated by region so rewards remain sustainable long term. There is no hard daily coin cap; per-quiz Coins scale dynamically across the 30-tier daily ad schedule (default 1–10 ads: 100%, 11–20 ads: 50%, 21–30 ads: 20%, resetting at 00:00 UTC; live rate updates apply to future rounds only and never deduct already-earned coins). Players earn Coins automatically through 10 trivia modes across World Flags, Geography & Maps (2.5D Map Silhouettes and Philippines Pack), World Capitals, Daily 10 World Challenge, World Landmarks, and Currencies & Languages, plus the 30-Day Daily Login Streak, Daily Geography Mystery, 15-point Continent Mastery Badges, 24-hour Daily Missions (requiring 3+ correct answers per qualifying round), the 5-Heart Finisher Chest, Weekly Top 10 ($1.25) and Monthly Referral Top 10 ($2.50) Skill Leaderboards, and the Monthly Public Pool. The Free Daily Item Wheel and optional rewarded ads grant gameplay-only utilities (Hearts, 50:50 Lifelines, Streak Shield, Free Mystery Hints, or Continent Mastery points) and zero cashable coins."
         }
       },
       {
@@ -2841,7 +2841,8 @@
           <p>Play the global <strong>Daily 10 World Challenge</strong>, <strong>24 World Landmarks</strong>, <strong>38 Currencies &amp; Languages</strong>, and <strong>1v1 Live Geo Duels</strong> inside the Android app.</p>
           <ul>
             <li><strong>Daily 10 Challenge:</strong> <strong>5 ❤️ lives</strong> · same 10 UTC-seeded global questions + shareable 🟩/🟥 emoji grid!</li>
-            <li><strong>1v1 Live Geo Duel:</strong> Create a private room code in-app, share the invite link, or race the Pace Bot.</li>
+            <li><strong>1v1 Live Geo Duel:</strong> Create a private room code in-app, share the invite link, or try a solo Practice Match.</li>
+            <li><strong>Country Flashcards:</strong> Flip flags, review capitals and fun facts, and level up mastery at your own pace.</li>
             <li><strong>Landmarks &amp; Currencies:</strong> Master iconic monuments, official currencies, and languages.</li>
           </ul>
         </article>
@@ -2971,7 +2972,7 @@
         <div class="faq-answer">
           <p>Coins convert transparently inside the Cashout Wallet at <strong>100,000 Coins = $1.00 USD</strong> and are calibrated by region so rewards remain sustainable long term. Players earn Coins automatically from gameplay through:</p>
           <ul>
-            <li><strong>10 Trivia Modes Across 4 Groups:</strong> World Flags (Classic, Reverse, 60s Blitz, Continent Tour), Geography &amp; Maps (2.5D Map Silhouettes + Philippines Pack), World Capitals, and World Challenges &amp; Trivia (Daily 10 World Challenge, 24 World Landmarks, and 38 Currencies &amp; Languages) with combo streak multipliers up to 3.0x and dynamic +35%/+75% difficulty rewards — round Coins are credited automatically at the end of every qualifying round (never locked behind ads). There is <strong>no hard daily coin cap</strong>; to keep rewards sustainable, per-quiz Coins scale dynamically across the 30-tier daily ad schedule (<strong>1–10 ads: 100% · 11–20 ads: 60% · 21–30 ads: 30%</strong>, resetting at 00:00 UTC).</li>
+            <li><strong>10 Trivia Modes Across 4 Groups:</strong> World Flags (Classic, Reverse, 60s Blitz, Continent Tour), Geography &amp; Maps (2.5D Map Silhouettes + Philippines Pack), World Capitals, and World Challenges &amp; Trivia (Daily 10 World Challenge, 24 World Landmarks, and 38 Currencies &amp; Languages) with combo streak multipliers up to 3.0x and dynamic +35%/+75% difficulty rewards — round Coins are credited automatically at the end of every qualifying round (never locked behind ads). There is <strong>no hard daily coin cap</strong>; to keep rewards sustainable, per-quiz Coins scale dynamically across the 30-tier daily ad schedule (default <strong>1–10 ads: 100% · 11–20 ads: 50% · 21–30 ads: 20%</strong>, resetting at 00:00 UTC; live rate updates apply to future rounds only and never deduct previously earned coins).</li>
             <li><strong>30-Day Daily Login Streak, Daily Mystery &amp; 24-Hour Missions:</strong> Progressive daily Coin check-ins (Day 1 to Day 30), Daily Geography Mystery Challenge (with Free Hint tokens or 100 🪙 letter hints), 15-point Continent Mastery Badge bonuses, Daily Trivia Missions (resetting at <strong>00:00 UTC</strong>), and the 5-Heart Finisher Chest. Plus a <strong>Free Daily Item Wheel</strong> awarding non-cash gameplay helpers only (Hearts, 50:50 Lifelines, Streak Shield, Free Mystery Hints, or Continent Mastery points).</li>
             <li><strong>Optional Gameplay-Only Rewarded Ads:</strong> Players may optionally watch a rewarded video ad strictly for non-monetary gameplay utilities: <strong>+1 Energy Heart + 1 bonus 50:50 Lifeline</strong> (0 cashable coins) or a <strong>Weekly Streak Shield</strong>.</li>
             <li><strong>Top 10 Skill Leaderboards &amp; Monthly Public Pool:</strong> Qualifying quiz rounds count toward the Monthly Public Pool (20+ rounds/month), the <strong>Weekly Top 10 Skill Leaderboard ($1.25 / 125,000 Coins total pool</strong>, 50+ played quizzes/week with 3+ correct answers/round), and the <strong>Monthly Referral Top 10 Leaderboard ($2.50 / 250,000 Coins total pool)</strong>.</li>
@@ -4501,7 +4502,7 @@
           emptyTd.colSpan = 4;
           emptyTd.textContent = coinHistoryCache.length
             ? "No coin entries match your current filter or search."
-            : "No synced coin activity yet. Play a quiz or spin the Lucky Wheel in the Quizly app to see entries here.";
+            : "No synced coin activity yet. Play a quiz or claim daily streaks and missions in the Quizly app to see entries here.";
           emptyTr.appendChild(emptyTd);
           coinHistoryTbodyEl.appendChild(emptyTr);
           return;
@@ -4589,11 +4590,11 @@
 
       var BADGE_TIERS = [
         { name: "Bronze", emoji: "🥉", minUsd: 0, minCashoutUsd: 5, perk: "$5.00 min cashout" },
-        { name: "Silver", emoji: "🥈", minUsd: 5, minCashoutUsd: 3, perk: "$3.00 min cashout · 5% off tickets" },
-        { name: "Gold", emoji: "🥇", minUsd: 8, minCashoutUsd: 2, perk: "$2.00 min cashout · 10% off tickets" },
-        { name: "Platinum", emoji: "💎", minUsd: 10, minCashoutUsd: 1, perk: "$1.00 min cashout · 20% off tickets" },
+        { name: "Silver", emoji: "🥈", minUsd: 5, minCashoutUsd: 3, perk: "$3.00 min cashout" },
+        { name: "Gold", emoji: "🥇", minUsd: 8, minCashoutUsd: 2, perk: "$2.00 min cashout · +10s Blitz" },
+        { name: "Platinum", emoji: "💎", minUsd: 10, minCashoutUsd: 1, perk: "$1.00 min cashout · +10s Blitz" },
         { name: "Diamond", emoji: "💠", minUsd: 25, minCashoutUsd: 1, perk: "$1.00 min cashout · +15s Blitz" },
-        { name: "Grandmaster", emoji: "👑", minUsd: 50, minCashoutUsd: 1, perk: "Max Badge Tier" }
+        { name: "Grandmaster", emoji: "👑", minUsd: 50, minCashoutUsd: 1, perk: "Max Badge Tier · +15s Blitz" }
       ];
       var COINS_PER_USD = 100000;
       var DEFAULT_PHP_PER_USD = 58.0;
