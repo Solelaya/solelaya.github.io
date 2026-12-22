@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Account &amp; Data Deletion Web Form — Quizly: World Geography</title>
   <meta name="description" content="Official Google Play Account &amp; Data Deletion Web Form for Quizly: World Geography by Solelaya Dev. Delete your account instantly in-app or submit a verified web deletion request." />
-  <meta name="theme-color" content="#071226" />
+  <meta name="theme-color" content="#12171e" />
   <link rel="canonical" href="https://solelaya.github.io/account-deletion.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="512x512" href="app-icon.png" />
   <link rel="shortcut icon" type="image/png" href="app-icon.png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
@@ -16,19 +17,60 @@
   <meta property="og:title" content="Account &amp; Data Deletion Web Form — Quizly: World Geography" />
   <meta property="og:description" content="Request instant in-app or web-form deletion of your Quizly: World Geography account, coin wallet, streaks, and history." />
   <meta property="og:image" content="https://solelaya.github.io/og-image.jpg" />
+  <!-- Anti-FOUC synchronous theme initializer -->
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem("quizly_web_theme_v1");
+        var isLight = saved === "light" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+        if (isLight) {
+          document.documentElement.setAttribute("data-theme", "light");
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", "#f6f8f5");
+        }
+      } catch (_) {}
+    })();
+  </script>
   <style>
     :root {
-      --bg: #071226;
-      --surface: #0f2042;
-      --surface-alt: #0b1933;
-      --border: #1e3562;
-      --text: #f8fafc;
-      --body: #cbd5e1;
-      --muted: #94a3b8;
-      --emerald: #10b981;
-      --gold: #f59e0b;
-      --blue: #38bdf8;
-      --danger: #f87171;
+      --bg: #12171e;
+      --surface: #1a212b;
+      --surface-alt: #151b24;
+      --surface-inset: #10161f;
+      --border: #2c3747;
+      --divider: rgba(255, 255, 255, 0.08);
+      --text: #e6ecf2;
+      --body: #c4cfdc;
+      --muted: #90a0b5;
+      --emerald: #3fb68b;
+      --emerald-soft: rgba(63, 182, 139, 0.14);
+      --gold: #e5b857;
+      --blue: #60a5d8;
+      --success-strong: #34d399;
+      --success-text: #d1fae5;
+      --warning-text: #fcd34d;
+      --danger-text: #fecaca;
+      --card-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+    }
+    html[data-theme="light"] {
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --surface-alt: #edf3ef;
+      --surface-inset: #ffffff;
+      --border: #d5e1d8;
+      --divider: rgba(23, 43, 37, 0.10);
+      --text: #172b25;
+      --body: #34443c;
+      --muted: #55665d;
+      --emerald: #176b4b;
+      --emerald-soft: rgba(23, 107, 75, 0.11);
+      --gold: #8f5b08;
+      --blue: #185a8a;
+      --success-strong: #176b4b;
+      --success-text: #145c40;
+      --warning-text: #8f5b08;
+      --danger-text: #991b1b;
+      --card-shadow: 0 8px 24px rgba(23, 43, 37, 0.06);
     }
     * { box-sizing: border-box; }
     body {
@@ -37,14 +79,41 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .container { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .theme-toggle-btn:hover { border-color: var(--gold); }
+    .theme-toggle-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 28px;
       margin-bottom: 20px;
+      box-shadow: var(--card-shadow);
     }
     .badge {
       display: inline-block;
@@ -53,13 +122,13 @@
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.06em;
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: var(--emerald-soft);
+      color: var(--success-strong);
+      border: 1px solid rgba(23, 107, 75, 0.38);
       margin-bottom: 10px;
     }
-    h1 { margin: 0 0 8px; font-size: 26px; }
-    h2 { color: #34d399; font-size: 18px; margin: 24px 0 10px; }
+    h1 { margin: 0 0 8px; font-size: 26px; color: var(--text); }
+    h2 { color: var(--success-strong); font-size: 18px; margin: 24px 0 10px; }
     p, li { color: var(--body); }
     a { color: var(--blue); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
@@ -75,6 +144,37 @@
       color: var(--body);
       margin: 14px 0 18px;
     }
+    .lifecycle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .lifecycle-step {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .lifecycle-num {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .lifecycle-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .lifecycle-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
     .deletion-form {
       display: grid;
       gap: 14px;
@@ -83,6 +183,14 @@
       border-radius: 14px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
+    }
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
     }
     .field-group { display: grid; gap: 6px; }
     .field-group label {
@@ -99,7 +207,7 @@
       padding: 11px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-inset);
       color: var(--text);
       font-family: inherit;
       font-size: 14px;
@@ -155,7 +263,7 @@
     }
     .btn-secondary {
       background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.45);
+      border-color: rgba(24, 90, 138, 0.42);
       color: var(--blue);
     }
     .btn-secondary:hover { background: rgba(56, 189, 248, 0.24); text-decoration: none; }
@@ -164,27 +272,28 @@
       padding: 14px;
       border-radius: 12px;
       font-size: 13px;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.12);
-      color: #d1fae5;
+      border: 1px solid rgba(23, 107, 75, 0.42);
+      background: var(--emerald-soft);
+      color: var(--success-text);
     }
     .status-box.is-error {
-      border-color: rgba(248, 113, 113, 0.55);
-      background: rgba(220, 38, 38, 0.16);
-      color: #fecaca;
+      border-color: rgba(220, 38, 38, 0.48);
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--danger-text);
     }
     .status-box[hidden] { display: none; }
     .request-tracker {
       margin-top: 8px;
       padding: 12px 14px;
       border-radius: 10px;
-      background: var(--bg);
+      background: var(--surface-inset);
       border: 1px solid var(--border);
       font-size: 12.5px;
       color: var(--body);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
     }
     .request-tracker[hidden] { display: none; }
@@ -195,9 +304,9 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      color: var(--warning-text);
     }
     .data-table {
       width: 100%;
@@ -208,23 +317,40 @@
     .data-table th, .data-table td {
       text-align: left;
       padding: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--divider);
       color: var(--body);
       vertical-align: top;
     }
     .data-table th { color: var(--gold); font-weight: 700; }
-    footer {
+    footer.site-footer {
       text-align: center;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--muted);
       margin-top: 24px;
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 16px;
+      margin-bottom: 8px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="card">
-      <p style="margin-top:0;"><a href="index.html">← Back to Quizly: World Geography</a></p>
+      <div class="top-bar">
+        <a href="index.html">← Back to Quizly: World Geography</a>
+        <button type="button" id="web-theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle Light and Dark mode" aria-pressed="false">
+          ☀️ Light Mode
+        </button>
+      </div>
       <div class="badge">GOOGLE PLAY DATA SAFETY · OFFICIAL DELETION PORTAL</div>
       <h1>Account &amp; Data Deletion Request</h1>
       <p style="margin-bottom:0;">
@@ -248,10 +374,39 @@
 
       <h2 id="deletion-form">Option 2: Account Deletion Web Form (If You Uninstalled the App)</h2>
       <p>
-        Submit the form below using the Google email address linked to your Quizly account. When our automated Cloud Function endpoint is configured, your request is logged directly to our server queue; otherwise, the form prepares a pre-filled verification email to <strong>solelaya.dev@gmail.com</strong> with a reference ID so you can send it from your Google account email. Verified requests are processed within <strong>7 business days</strong>.
+        Submit the form below using the Google email address linked to your Quizly account. To protect players from unauthorized third-party deletion requests, every web deletion request follows a 4-stage verification lifecycle:
       </p>
 
+      <div class="lifecycle-grid" aria-label="4-stage account deletion verification lifecycle">
+        <div class="lifecycle-step">
+          <div class="lifecycle-num">Step 1</div>
+          <div class="lifecycle-title">Draft or Queue Created</div>
+          <div class="lifecycle-desc">Prepares your pre-filled email draft (or logs a server queue ticket when our Cloud Function is active).</div>
+        </div>
+        <div class="lifecycle-step">
+          <div class="lifecycle-num">Step 2</div>
+          <div class="lifecycle-title">Ownership Verified</div>
+          <div class="lifecycle-desc">You send or confirm from the exact Google email linked to your Quizly account.</div>
+        </div>
+        <div class="lifecycle-step">
+          <div class="lifecycle-num">Step 3</div>
+          <div class="lifecycle-title">Support Review</div>
+          <div class="lifecycle-desc">Solelaya Dev verifies account ownership and checks any pending payout records.</div>
+        </div>
+        <div class="lifecycle-step">
+          <div class="lifecycle-num">Step 4</div>
+          <div class="lifecycle-title">Deletion Completed</div>
+          <div class="lifecycle-desc">Account &amp; cloud gameplay data are permanently erased within 7 business days.</div>
+        </div>
+      </div>
+
       <form id="account-deletion-form" class="deletion-form" novalidate>
+        <!-- Hidden anti-bot honeypot field -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="del-website-hp">Leave this field blank</label>
+          <input type="text" id="del-website-hp" name="website_url" tabindex="-1" autocomplete="off" />
+        </div>
+
         <div class="field-group">
           <label for="del-email">Google Account Email Used in Quizly *</label>
           <input
@@ -307,7 +462,7 @@
         </label>
 
         <div class="form-actions">
-          <button type="submit" id="del-submit-btn" class="btn-primary">Submit Deletion Request</button>
+          <button type="submit" id="del-submit-btn" class="btn-primary">Prepare / Submit Deletion Request</button>
           <button type="button" id="del-copy-btn" class="btn-secondary" hidden>Copy Request Details</button>
           <a id="del-mailto-link" class="btn-secondary" href="mailto:solelaya.dev@gmail.com?subject=Quizly%20Account%20Deletion%20Request" hidden>Open in Email App</a>
         </div>
@@ -315,7 +470,7 @@
         <div id="del-status-box" class="status-box" role="status" aria-live="polite" hidden></div>
         <div id="del-request-tracker" class="request-tracker" hidden>
           <span id="del-tracker-ref">Reference: —</span>
-          <span id="del-tracker-status" class="status-pill">STATUS: PENDING</span>
+          <span id="del-tracker-status" class="status-pill">STATUS: AWAITING VERIFICATION</span>
         </div>
       </form>
 
@@ -330,7 +485,7 @@
         <tbody>
           <tr>
             <td><strong>Account &amp; Profile</strong><br />Firebase Auth UID, email, username, avatar, country verification</td>
-            <td>Permanently deleted immediately in-app, or within 7 business days via web form.</td>
+            <td>Permanently deleted immediately in-app, or within 7 business days after ownership verification via web form.</td>
           </tr>
           <tr>
             <td><strong>Gameplay &amp; Rewards</strong><br />Coin wallet, quiz results, daily streaks, leaderboard stats, referral logs, notification inbox</td>
@@ -338,24 +493,55 @@
           </tr>
           <tr>
             <td><strong>Retention Exception</strong><br />Immutable payout audit &amp; anti-fraud records</td>
-            <td>Completed or pending withdrawal audit records (transaction reference, payout amount, method, and status) are retained for up to <strong>90 days</strong> where required for tax, payment dispute, or anti-fraud compliance, even after your profile and gameplay data are deleted.</td>
+            <td>Completed or pending withdrawal audit records (transaction reference, payout amount, method, and status) are retained for up to <strong>90 days</strong> where required for tax, payment dispute, or anti-fraud compliance, even after your profile and gameplay data are deleted. See our <a href="privacy-policy.html">Privacy Policy</a> for full details.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <footer>
-      Quizly: World Geography · Developed &amp; maintained by Solelaya Dev (<a href="mailto:solelaya.dev@gmail.com">solelaya.dev@gmail.com</a>) · <a href="privacy-policy.html">Privacy Policy</a>
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="app-ads.txt">app-ads.txt</a>
+        <a href="mailto:solelaya.dev@gmail.com">Contact Support</a>
+      </div>
+      <div>Quizly: World Geography · Developed &amp; maintained by Solelaya Dev (<a href="mailto:solelaya.dev@gmail.com">solelaya.dev@gmail.com</a>)</div>
     </footer>
   </div>
 
   <script>
     (function () {
+      /* Unified Light/Dark theme controller */
+      var THEME_KEY = "quizly_web_theme_v1";
+      var themeBtn = document.getElementById("web-theme-toggle-btn");
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      function applyTheme(theme, persist) {
+        var isLight = theme === "light";
+        if (isLight) document.documentElement.setAttribute("data-theme", "light");
+        else document.documentElement.removeAttribute("data-theme");
+        if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f6f8f5" : "#12171e");
+        if (themeBtn) {
+          themeBtn.textContent = isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
+          themeBtn.setAttribute("aria-pressed", isLight ? "true" : "false");
+        }
+        if (persist) {
+          try { window.localStorage.setItem(THEME_KEY, isLight ? "light" : "dark"); } catch (_) {}
+        }
+      }
+      applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark", false);
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light", true);
+        });
+      }
+
       var form = document.getElementById("account-deletion-form");
       var emailInput = document.getElementById("del-email");
       var usernameInput = document.getElementById("del-username");
       var scopeSelect = document.getElementById("del-scope");
       var reasonInput = document.getElementById("del-reason");
+      var honeypotInput = document.getElementById("del-website-hp");
       var confirmBox = document.getElementById("del-confirm");
       var submitBtn = document.getElementById("del-submit-btn");
       var statusBox = document.getElementById("del-status-box");
@@ -413,11 +599,6 @@
               deletionFunctionEndpoint = cfg.deletionFunctionUrl.trim();
               return deletionFunctionEndpoint;
             }
-            if (cfg.projectId && typeof cfg.projectId === "string" && cfg.projectId.indexOf("REPLACE_") !== 0) {
-              deletionFunctionEndpoint = "https://us-central1-" + encodeURIComponent(cfg.projectId.trim()) +
-                ".cloudfunctions.net/submitAccountDeletionRequest";
-              return deletionFunctionEndpoint;
-            }
             return "";
           })
           .catch(function () {
@@ -438,7 +619,7 @@
           "Deletion Scope: " + scopeLabel,
           "Reason for Deletion: " + reason,
           "",
-          "I confirm I am the owner of this account and understand permanent deletion cannot be undone."
+          "I am sending this from my registered Google account email to verify ownership and confirm permanent deletion."
         ];
         lastGeneratedBody = bodyLines.join("\n");
         var mailtoHref = "mailto:solelaya.dev@gmail.com?subject=" +
@@ -456,6 +637,12 @@
       if (form) {
         form.addEventListener("submit", function (event) {
           event.preventDefault();
+          var hpValue = honeypotInput ? (honeypotInput.value || "").trim() : "";
+          if (hpValue) {
+            showStatus("Unable to submit request. Please reload the page and try again.", true);
+            return;
+          }
+
           var email = (emailInput.value || "").trim();
           var username = (usernameInput.value || "").trim();
           var scope = scopeSelect.value === "partial_history" ? "partial_history" : "full";
@@ -482,7 +669,7 @@
 
           if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.textContent = "Submitting Request…";
+            submitBtn.textContent = "Preparing Request…";
           }
 
           resolveCloudFunctionEndpoint().then(function (endpointUrl) {
@@ -496,6 +683,7 @@
                   scope: scope,
                   reason: reason,
                   confirmed: true,
+                  websiteUrl: hpValue,
                   packageId: "com.aistudio.flagquiz.wvxrkm"
                 })
               })
@@ -509,43 +697,42 @@
                     throw new Error((result.data && result.data.error) || "Cloud Function rejected request");
                   }
                   var refId = result.data.referenceId || generateFallbackRefId();
-                  var reqStatus = result.data.status || "RECEIVED BY SERVER";
+                  var reqStatus = result.data.status || "AWAITING_EMAIL_VERIFICATION";
                   buildFallbackEmailPayload(refId, email, username, scopeLabel, reason);
-                  showTracker(refId, reqStatus, "Server Queue (deletion_requests)");
+                  showTracker(refId, reqStatus, "Server Queue · Ownership Verification Pending");
                   showStatus(
                     result.data.message ||
-                      ("Server receipt confirmed: Request " + refId + " has been logged in our deletion queue (Status: " + reqStatus + ")."),
+                      ("Request " + refId + " logged in our server queue (Status: " + reqStatus + "). Ownership verification from " + email + " is required before deletion is executed."),
                     false
                   );
                 })
                 .catch(function () {
-                  // Graceful fallback if Cloud Function is unreachable or not deployed yet
                   var fallbackRef = generateFallbackRefId();
                   var mailtoHref = buildFallbackEmailPayload(fallbackRef, email, username, scopeLabel, reason);
-                  showTracker(fallbackRef, "EMAIL DRAFT CREATED (SEND TO SUBMIT)", "Direct Email to solelaya.dev@gmail.com");
+                  showTracker(fallbackRef, "EMAIL DRAFT ONLY (NOT SENT YET)", "Direct Email to solelaya.dev@gmail.com");
                   showStatus(
-                    "Email draft prepared (Ref: " + fallbackRef + "). No server request was created yet — please send the opened email from " +
-                    email + " to solelaya.dev@gmail.com, or tap 'Open in Email App' / 'Copy Request Details' above.",
+                    "Step 1 complete — Email draft prepared (Ref: " + fallbackRef + "). Nothing has been sent to our server yet. Please send the pre-filled email from " +
+                    email + " to solelaya.dev@gmail.com to complete ownership verification, or tap 'Open in Email App' / 'Copy Request Details' above.",
                     false
                   );
                   try { window.location.href = mailtoHref; } catch (_) {}
                 });
             }
 
-            // Static hosting flow when optional Cloud Function endpoint is not configured
+            // Spark / static hosting flow: explicitly label as an unsent email draft until user sends it
             var refId = generateFallbackRefId();
             var mailtoHref = buildFallbackEmailPayload(refId, email, username, scopeLabel, reason);
-            showTracker(refId, "EMAIL DRAFT CREATED (SEND TO SUBMIT)", "Direct Email to solelaya.dev@gmail.com");
+            showTracker(refId, "EMAIL DRAFT ONLY (NOT SENT YET)", "Direct Email to solelaya.dev@gmail.com");
             showStatus(
-              "Email draft prepared (Ref: " + refId + ")! Send the pre-filled email from " +
-              email + " to solelaya.dev@gmail.com to complete submission (processed within 7 business days). If your email app did not open, use 'Open in Email App' or 'Copy Request Details' above.",
+              "Step 1 complete — Email draft prepared (Ref: " + refId + "). No automatic deletion has occurred yet. Send the opened email from " +
+              email + " to solelaya.dev@gmail.com so Solelaya Dev can verify ownership and complete deletion within 7 business days.",
               false
             );
             try { window.location.href = mailtoHref; } catch (_) {}
           }).finally(function () {
             if (submitBtn) {
               submitBtn.disabled = false;
-              submitBtn.textContent = "Submit Deletion Request";
+              submitBtn.textContent = "Prepare / Submit Deletion Request";
             }
           });
         });
@@ -557,7 +744,7 @@
           if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
             navigator.clipboard.writeText("To: solelaya.dev@gmail.com\n\n" + lastGeneratedBody)
               .then(function () {
-                showStatus("Deletion request copied to clipboard! Paste and email it to solelaya.dev@gmail.com from your registered Google address.", false);
+                showStatus("Deletion request copied to clipboard! Paste and send it to solelaya.dev@gmail.com from your registered Google address to verify ownership.", false);
               })
               .catch(function () {
                 showStatus("Please send your deletion request directly to solelaya.dev@gmail.com from your registered Google address.", false);

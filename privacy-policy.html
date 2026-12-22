@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Quizly: World Geography</title>
-  <meta name="description" content="Official Privacy Policy for Quizly: World Geography by Solelaya Dev — covering Google Sign-In, approximate country verification, Play Integrity, and UMP ad consent." />
-  <meta name="theme-color" content="#071226" />
+  <meta name="description" content="Official Privacy Policy for Quizly: World Geography by Solelaya Dev — covering Google Sign-In, approximate country verification, Play Integrity, UMP ad consent, website storage, and 90-day payout audit retention." />
+  <meta name="theme-color" content="#12171e" />
+  <link rel="canonical" href="https://solelaya.github.io/privacy-policy.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="512x512" href="app-icon.png" />
   <link rel="shortcut icon" type="image/png" href="app-icon.png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
@@ -13,44 +15,172 @@
   <meta property="og:site_name" content="Quizly: World Geography" />
   <meta property="og:url" content="https://solelaya.github.io/privacy-policy.html" />
   <meta property="og:title" content="Privacy Policy — Quizly: World Geography" />
-  <meta property="og:description" content="Learn how Quizly: World Geography handles Google Sign-In, country verification, Play Integrity, and UMP ad privacy consent." />
+  <meta property="og:description" content="Learn how Quizly: World Geography handles Google Sign-In, country verification, Play Integrity, UMP ad privacy consent, website storage, and data retention." />
   <meta property="og:image" content="https://solelaya.github.io/og-image.jpg" />
+  <!-- Anti-FOUC synchronous theme initializer -->
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem("quizly_web_theme_v1");
+        var isLight = saved === "light" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+        if (isLight) {
+          document.documentElement.setAttribute("data-theme", "light");
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", "#f6f8f5");
+        }
+      } catch (_) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg: #12171e;
+      --surface: #1a212b;
+      --surface-alt: #151b24;
+      --border: #2c3747;
+      --divider: rgba(255, 255, 255, 0.08);
+      --text: #e6ecf2;
+      --body: #c4cfdc;
+      --muted: #90a0b5;
+      --emerald: #3fb68b;
+      --emerald-soft: rgba(63, 182, 139, 0.14);
+      --gold: #e5b857;
+      --blue: #60a5d8;
+      --success-strong: #34d399;
+      --card-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+    }
+    html[data-theme="light"] {
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --surface-alt: #edf3ef;
+      --border: #d5e1d8;
+      --divider: rgba(23, 43, 37, 0.10);
+      --text: #172b25;
+      --body: #34443c;
+      --muted: #55665d;
+      --emerald: #176b4b;
+      --emerald-soft: rgba(23, 107, 75, 0.11);
+      --gold: #8f5b08;
+      --blue: #185a8a;
+      --success-strong: #176b4b;
+      --card-shadow: 0 8px 24px rgba(23, 43, 37, 0.06);
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #071226;
-      color: #f8fafc;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.7;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .container { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
+    .container { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .theme-toggle-btn:hover { border-color: var(--gold); }
+    .theme-toggle-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .card {
-      background: #0f2042;
-      border: 1px solid #1e3562;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 28px;
+      box-shadow: var(--card-shadow);
     }
-    h1 { margin-top: 0; font-size: 26px; }
-    h2 { color: #34d399; font-size: 18px; margin-top: 24px; }
-    p, li { color: #cbd5e1; }
-    a { color: #38bdf8; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: var(--emerald-soft);
+      color: var(--success-strong);
+      border: 1px solid rgba(23, 107, 75, 0.38);
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; color: var(--text); }
+    h2 { color: var(--success-strong); font-size: 18px; margin-top: 26px; margin-bottom: 8px; }
+    p, li { color: var(--body); }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.9em;
+      color: var(--text);
+    }
+    a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .callout {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    footer.site-footer {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 16px;
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="card">
-      <p><a href="index.html">← Back to Quizly: World Geography</a></p>
+      <div class="top-bar">
+        <a href="index.html">← Back to Quizly: World Geography</a>
+        <button type="button" id="web-theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle Light and Dark mode" aria-pressed="false">
+          ☀️ Light Mode
+        </button>
+      </div>
+
+      <div class="badge">SOLELAYA DEV · OFFICIAL PRIVACY POLICY</div>
       <h1>Privacy Policy</h1>
       <p><strong>Effective Date:</strong> December 2026 &nbsp;|&nbsp; <strong>Developer:</strong> Solelaya Dev (<a href="mailto:solelaya.dev@gmail.com">solelaya.dev@gmail.com</a>)</p>
 
-      <h2>1. Data We Collect</h2>
-      <p>When you sign in with Google, Quizly: World Geography stores your Firebase Authentication UID, email address, chosen username, avatar selection, quiz statistics, coin balance, referral records, and payout requests to synchronize your progress securely.</p>
+      <h2>1. Data We Collect in the Android App</h2>
+      <p>When you sign in with Google, Quizly: World Geography stores your Firebase Authentication UID, email address, chosen username, avatar selection, quiz statistics, XP/rank progress, coin balance, referral records, and payout requests to synchronize your progress securely across sessions.</p>
 
       <h2>2. Approximate Location (Country Level Only · Google Play Data Safety)</h2>
-      <p>With your permission, we read approximate country-level location (<code>ACCESS_COARSE_LOCATION</code>) strictly for regional fraud prevention and ad-tier verification. Mock GPS locations are rejected, and we never collect precise GPS coordinates, store location history, or sell your location data to third parties; Google AdMob may process IP-derived approximate location for ad delivery under UMP consent. You may keep location turned off to play in Practice/Unverified mode, though earning coins requires a verified country tier.</p>
+      <p>With your permission, we read approximate country-level location (<code>ACCESS_COARSE_LOCATION</code>) strictly for regional fraud prevention and ad-tier verification. Mock GPS locations are rejected, and we never collect precise GPS coordinates, store location history, or sell your location data to third parties; Google AdMob may process IP-derived approximate location for ad delivery under UMP consent. You may keep location turned off to play in Practice/Study mode, though earning coins and requesting cashouts require a verified country tier.</p>
 
       <h2>3. Device Security, Play Integrity &amp; Fair Play</h2>
-      <p>We inspect active network transport state (VPN detection), use Google Play Integrity checks for payout requests, and generate an app-scoped random device identifier strictly to prevent duplicate referral abuse, emulator farming, and automated tampering.</p>
+      <p>We inspect active network transport state (VPN/proxy detection), use Google Play Integrity and Firebase App Check for payout and fair-play verification, and generate an app-scoped random device identifier strictly to enforce our 1-account-per-device rule and prevent duplicate referral abuse, emulator farming, and automated tampering.</p>
 
       <h2>4. Third-Party Services, Analytics, Advertising &amp; UMP Ad Consent</h2>
       <p>We use Google Firebase (Authentication, Cloud Firestore, App Check, and Firebase Analytics) for sign-in, encrypted cloud sync, anti-tampering protection, and aggregated gameplay/crash diagnostics, alongside Google AdMob advertisements (standard Banner, Native, Interstitial, and optional gameplay-utility Rewarded ads for Hearts, Lifelines, and Streak Shield — never cashable coins) to keep gameplay free. We use the <strong>Google User Messaging Platform (UMP) SDK</strong> to request and respect your personalized advertising consent preferences in accordance with GDPR, UK GDPR, and US state privacy laws. You can review or update your ad consent choice anytime inside the app via <strong>Profile → Ad Privacy &amp; Consent Options</strong>. We do not sell your personal information.</p>
@@ -61,12 +191,62 @@
       <h2>6. Age Eligibility &amp; Sponsor Disclosure</h2>
       <p>Cashouts and skill-based leaderboard rewards require users to be at least 18 years old (or the age of majority in their jurisdiction). All leaderboard pools and rewards are sponsored solely by Solelaya Dev. The Free Daily Item Wheel awards non-cash gameplay &amp; XP utilities only (Bonus XP, Hearts, 50:50 Lifelines, Streak Shield, Free Mystery Hints, or Continent Mastery points) with zero coin or cash value. Google LLC is not a sponsor of, nor affiliated with, any leaderboard or prize in this application.</p>
 
-      <h2>7. Data Retention &amp; Account Deletion</h2>
-      <p>We retain your records only while your account remains active. You may permanently delete your account and all associated data anytime inside the app via <strong>Profile → Delete Account &amp; All Data</strong>, or submit a request via our dedicated <a href="account-deletion.html#deletion-form">Account Deletion Web Form</a>.</p>
+      <h2>7. Companion Website Data Processing (solelaya.github.io)</h2>
+      <p>When you visit our companion website (<code>https://solelaya.github.io/</code>), the site processes minimal browser and optional account data:</p>
+      <ul>
+        <li><strong>Local Browser Storage (<code>localStorage</code>):</strong> Saves your Light/Dark theme preference (<code>quizly_web_theme_v1</code>), your local browser Share Action Score counter (<code>quizly_share_impact_count</code>), and your generated or applied referral code (<code>quizly_user_ref_code</code>) strictly on your device. You can clear these anytime via your browser settings.</li>
+        <li><strong>Optional Google Sign-In &amp; Cloud Firestore Sync:</strong> Signing in on the website is completely optional. If you sign in with Google to view your private Referral History, Withdrawal History, or Synced Coins History, Firebase Authentication verifies your session and reads your own account records from Cloud Firestore under zero-trust security rules.</li>
+        <li><strong>Public Top Sharers Display &amp; Opt-Out:</strong> If you are signed in with Google on the website and trigger a share action, your public display name and Share Action Score may appear on the Top 5 Sharers board. To opt out of public display, remain signed out on the website or email <a href="mailto:solelaya.dev@gmail.com">solelaya.dev@gmail.com</a> to request removal.</li>
+      </ul>
 
-      <h2>8. Contact</h2>
-      <p>For privacy inquiries, payout questions, or data removal requests, email <a href="mailto:solelaya.dev@gmail.com">solelaya.dev@gmail.com</a>.</p>
+      <h2>8. Data Retention, Payout Audit Exception &amp; Account Deletion</h2>
+      <p>We retain your active account profile, quiz statistics, and gameplay records only while your account remains active. You may permanently delete your account and associated gameplay data anytime inside the app via <strong>Profile → Delete Account &amp; All Data</strong> (immediate deletion), or submit a request via our dedicated <a href="account-deletion.html#deletion-form">Account Deletion Web Form</a> (processed within 7 business days after ownership verification).</p>
+      <div class="callout">
+        <strong>90-Day Payout Audit &amp; Anti-Fraud Retention Exception:</strong> Even after you delete your account and gameplay profile, immutable payout audit records for completed or pending withdrawals (transaction reference ID, payout amount, payout method, and fulfillment status) may be retained for up to <strong>90 days</strong> where required for payment reconciliation, dispute resolution, tax accounting, or anti-fraud compliance. After 90 days, those audit records are permanently purged.
+      </div>
+
+      <h2>9. Contact</h2>
+      <p>For privacy inquiries, payout questions, public leaderboard opt-outs, or data removal requests, email <a href="mailto:solelaya.dev@gmail.com">solelaya.dev@gmail.com</a>.</p>
     </div>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="account-deletion.html#deletion-form">Account Deletion</a>
+        <a href="app-ads.txt">app-ads.txt</a>
+        <a href="mailto:solelaya.dev@gmail.com">Contact Support</a>
+      </div>
+      <div>Quizly: World Geography · Maintained solely by Solelaya Dev (<a href="mailto:solelaya.dev@gmail.com">solelaya.dev@gmail.com</a>)</div>
+    </footer>
   </div>
+
+  <script>
+    (function () {
+      var THEME_KEY = "quizly_web_theme_v1";
+      var btn = document.getElementById("web-theme-toggle-btn");
+      var meta = document.querySelector('meta[name="theme-color"]');
+      function apply(theme, persist) {
+        var isLight = theme === "light";
+        if (isLight) document.documentElement.setAttribute("data-theme", "light");
+        else document.documentElement.removeAttribute("data-theme");
+        if (meta) meta.setAttribute("content", isLight ? "#f6f8f5" : "#12171e");
+        if (btn) {
+          btn.textContent = isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
+          btn.setAttribute("aria-pressed", isLight ? "true" : "false");
+        }
+        if (persist) {
+          try { window.localStorage.setItem(THEME_KEY, isLight ? "light" : "dark"); } catch (_) {}
+        }
+      }
+      var current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      apply(current, false);
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+          apply(next, true);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

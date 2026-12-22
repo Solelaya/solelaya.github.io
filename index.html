@@ -9,9 +9,24 @@
   <link rel="canonical" href="https://solelaya.github.io/" />
 
   <!-- Favicon & App Branding -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="512x512" href="app-icon.png" />
   <link rel="shortcut icon" type="image/png" href="app-icon.png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
+  <!-- Anti-FOUC synchronous theme initializer -->
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem("quizly_web_theme_v1");
+        var isLight = saved === "light" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+        if (isLight) {
+          document.documentElement.setAttribute("data-theme", "light");
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", "#f6f8f5");
+        }
+      } catch (_) {}
+    })();
+  </script>
 
   <!-- Open Graph Meta Tags -->
   <meta property="og:type" content="website" />
@@ -52,7 +67,7 @@
         "name": "How do players earn Coins every day, and what is a Coin worth?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Coins convert transparently inside the Cashout Wallet at 100,000 Coins = $1.00 USD and are calibrated by region so rewards remain sustainable long term. There is no hard daily coin cap; per-quiz Coins scale dynamically across the 30-tier daily ad schedule (default 1–10 ads: 100%, 11–20 ads: 50%, 21–30 ads: 20%, resetting at 00:00 UTC; live rate updates apply to future rounds only and never deduct already-earned coins). Players earn Coins automatically through 10 trivia modes across World Flags, Geography & Maps (2.5D Map Silhouettes and Philippines Pack), World Capitals, Daily 10 World Challenge, World Landmarks, and Currencies & Languages, plus the 30-Day Daily Login Streak, Daily Geography Mystery, 15-point Continent Mastery Badges, 24-hour Daily Missions (requiring 3+ correct answers per qualifying round), the 5-Heart Finisher Chest, Weekly Top 10 ($1.25) and Monthly Referral Top 10 ($2.50) Skill Leaderboards, and the Monthly Public Pool. The Free Daily Item Wheel and optional rewarded ads grant gameplay-only utilities (Hearts, 50:50 Lifelines, Streak Shield, Free Mystery Hints, or Continent Mastery points) and zero cashable coins."
+          "text": "Coins convert transparently inside the Cashout Wallet at 100,000 Coins = $1.00 USD and are calibrated by region so rewards remain sustainable long term. Completing quizzes earns Coins automatically with zero mandatory ads; optional rewarded ad activity adjusts the 30-tier daily activity pace schedule (default 1–10: 100%, 11–20: 50%, 21–30: 20%, resetting at 00:00 UTC; updates apply to future rounds only and never deduct already-earned coins). Players earn Coins across 10 trivia modes covering 195 commonly listed countries (193 UN member states + 2 UN observer states) and 30 territories & regions (225 flags total), plus 2.5D Map Silhouettes, Philippines Pack, World Capitals, Daily 10 World Challenge, World Landmarks, Currencies & Languages, 30-Day Daily Login Streak, Daily Geography Mystery, 15-point Continent Mastery Badges, 24-hour Daily Missions (3+ correct answers per qualifying round), the 5-Heart Finisher Chest, Weekly Top 10 ($1.25) and Monthly Referral Top 10 ($2.50) Skill Leaderboards, and the Monthly Public Pool. The Free Daily Item Wheel and optional rewarded ads grant gameplay-only utilities (Bonus XP, Hearts, 50:50 Lifelines, Streak Shield, Free Mystery Hints, or Continent Mastery points) and zero cashable coins."
         }
       },
       {
@@ -84,7 +99,7 @@
         "name": "Step-by-step: How does the withdrawal process work and how long does it take?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Quizly: World Geography is strictly for players 18+ years old (or legal age of majority). Keep device location enabled for country verification without VPN or proxy, pass Firebase App Check and Google Play Integrity checks, and reach your payout method minimum ($0.20 PH / $1.00 Wise / $5.00 UPI India) with no mandatory ad-watch quota. Choose GCash, MariBank, or Maya (PHP, $0.20 min, 0 PHP fee), Wise-to-Wise USD ($1.00 min, $0 fee), or UPI India ($5.00 min; third-party Wise USD-to-INR transfer & FX fees apply). Accounts may hold 1 active PENDING request at a time with a 24-hour cooldown between requests; higher Badges (Silver through Grandmaster) receive priority queue placement, and verified payouts are fulfilled within 1 to 7 days."
+          "text": "Quizly: World Geography is strictly for players 18+ years old (or legal age of majority). Keep device location enabled for country verification without VPN or proxy, pass Firebase App Check and Google Play Integrity checks, and reach your payout method minimum ($0.20 PH / $1.00 Wise / $5.00 UPI India) with no mandatory ad-watch quota. Choose GCash, MariBank, or Maya (PHP, $0.20 min, 0 PHP fee), Wise-to-Wise USD ($1.00 min, $0 fee), or UPI India ($5.00 min; third-party Wise USD-to-INR transfer & FX fees apply). PHP exchange rates are indicative and updated periodically by Solelaya Dev, with the displayed rate locked when you submit your payout request. Accounts may hold 1 active PENDING request at a time with a 24-hour cooldown between requests; Solelaya Dev review typically takes 1 to 7 days (with Silver through Grandmaster ranks prioritized in queue order), after which final arrival depends on external payment provider processing."
         }
       },
       {
@@ -105,10 +120,10 @@
       },
       {
         "@type": "Question",
-        "name": "What is the Impact Score and how does the Top Sharers leaderboard work?",
+        "name": "What is the Share Action Score and how does the Top Sharers leaderboard work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Your Impact Score is a community sharing counter that increases by +1 each time you share your Quizly: World Geography referral link via Share to Socials, Share via WhatsApp on mobile, or Copy Referral Link (with a 10-second anti-spam cooldown). It saves locally and syncs to Cloud Firestore when signed in with Google to rank the Top 5 community ambassadors on the Top Sharers leaderboard. Impact Score is purely a social recognition metric and never pays for ad clicks or requires purchases."
+          "text": "Your Share Action Score is a browser share-action counter (not verified app installs) that increases by +1 each time you trigger Share to Socials, Share via WhatsApp/Messenger on mobile, or Copy Referral Link (with a 10-second anti-spam cooldown). It saves locally in your browser and only publishes to the Top 5 Sharers board if you sign in with Google and share. To opt out of public display, stay signed out on the website or email solelaya.dev@gmail.com to request removal. Share Action Score is purely for community recognition and never pays for ad clicks or requires purchases."
         }
       },
       {
@@ -144,29 +159,61 @@
       --bg: #12171e;
       --surface: #1a212b;
       --surface-alt: #151b24;
+      --surface-inset: rgba(7, 18, 38, 0.78);
+      --surface-elevated: rgba(11, 25, 51, 0.92);
+      --surface-chip: rgba(15, 36, 70, 0.72);
       --border: #2c3747;
+      --divider: rgba(255, 255, 255, 0.08);
       --text: #e6ecf2;
       --body: #c4cfdc;
       --muted: #90a0b5;
       --emerald: #3fb68b;
       --emerald-soft: rgba(63, 182, 139, 0.14);
+      --on-emerald: #06281e;
       --gold: #e5b857;
       --blue: #60a5d8;
+      --success-text: #6ee7b7;
+      --success-strong: #34d399;
+      --warning-text: #fcd34d;
+      --warning-soft-text: #fde68a;
+      --link-text: #7dd3fc;
+      --info-pill-text: #bfdbfe;
+      --danger-text: #fca5a5;
+      --pink-text: #fbcfe8;
       --header-bg: linear-gradient(135deg, #17202c, #1f2b3b);
+      --tutorial-bg: linear-gradient(145deg, #161d27, #1d2633);
+      --tier-card-bg: linear-gradient(135deg, rgba(11, 25, 51, 0.95), rgba(18, 40, 82, 0.85));
+      --card-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
     }
     html[data-theme="light"] {
-      --bg: #f2f1ec;
-      --surface: #faf9f5;
-      --surface-alt: #efede6;
-      --border: #d6d3c8;
-      --text: #1f262e;
-      --body: #384352;
-      --muted: #5a6676;
-      --emerald: #1e7d5c;
-      --emerald-soft: rgba(30, 125, 92, 0.12);
-      --gold: #b7791f;
-      --blue: #256b9e;
-      --header-bg: linear-gradient(135deg, #faf9f5, #eceae1);
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --surface-alt: #edf3ef;
+      --surface-inset: #f4f8f5;
+      --surface-elevated: #ffffff;
+      --surface-chip: #e6efe9;
+      --border: #d5e1d8;
+      --divider: rgba(23, 43, 37, 0.10);
+      --text: #172b25;
+      --body: #34443c;
+      --muted: #55665d;
+      --emerald: #176b4b;
+      --emerald-soft: rgba(23, 107, 75, 0.11);
+      --on-emerald: #ffffff;
+      --gold: #8f5b08;
+      --blue: #185a8a;
+      --success-text: #145c40;
+      --success-strong: #176b4b;
+      --warning-text: #8f5b08;
+      --warning-soft-text: #7a4b06;
+      --link-text: #165382;
+      --info-pill-text: #1b4d7c;
+      --danger-text: #b42318;
+      --pink-text: #9d174d;
+      --header-bg: linear-gradient(145deg, #ffffff, #edf4ef);
+      --tutorial-bg: linear-gradient(145deg, #ffffff, #eff6f1);
+      --tier-card-bg: linear-gradient(135deg, #ffffff, #ecf4ef);
+      --card-shadow: 0 8px 24px rgba(23, 43, 37, 0.06);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -185,6 +232,7 @@
       border-radius: 18px;
       padding: 28px;
       margin-bottom: 24px;
+      box-shadow: var(--card-shadow);
     }
     .brand-row {
       display: flex;
@@ -235,16 +283,16 @@
       padding: 8px 14px;
       min-height: 40px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      color: var(--warning-text);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.12s ease;
     }
-    .share-btn:hover { background: rgba(245, 158, 11, 0.26); }
+    .share-btn:hover { background: rgba(245, 158, 11, 0.24); }
     .share-btn:active { transform: scale(0.98); }
     .whatsapp-btn {
       display: inline-flex;
@@ -253,16 +301,16 @@
       padding: 8px 14px;
       min-height: 40px;
       border-radius: 999px;
-      background: rgba(37, 211, 102, 0.18);
-      border: 1px solid rgba(37, 211, 102, 0.58);
-      color: #86efac;
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.52);
+      color: var(--success-text);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.12s ease;
     }
-    .whatsapp-btn:hover { background: rgba(37, 211, 102, 0.3); }
+    .whatsapp-btn:hover { background: rgba(37, 211, 102, 0.28); }
     .whatsapp-btn:active { transform: scale(0.98); }
     .whatsapp-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .messenger-btn {
@@ -271,16 +319,16 @@
       gap: 6px;
       padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(59, 130, 246, 0.55);
-      background: linear-gradient(135deg, rgba(0, 132, 255, 0.24), rgba(160, 51, 255, 0.22));
-      color: #bfdbfe;
+      border: 1px solid rgba(59, 130, 246, 0.48);
+      background: linear-gradient(135deg, rgba(0, 132, 255, 0.18), rgba(160, 51, 255, 0.16));
+      color: var(--info-pill-text);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.12s ease;
     }
-    .messenger-btn:hover { background: linear-gradient(135deg, rgba(0, 132, 255, 0.36), rgba(160, 51, 255, 0.34)); }
+    .messenger-btn:hover { background: linear-gradient(135deg, rgba(0, 132, 255, 0.28), rgba(160, 51, 255, 0.26)); }
     .messenger-btn:active { transform: scale(0.98); }
     .messenger-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .tooltip-wrap[hidden], .whatsapp-btn[hidden], .messenger-btn[hidden] { display: none; }
@@ -291,9 +339,9 @@
       gap: 5px;
       padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(23, 107, 75, 0.38);
+      color: var(--success-text);
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
@@ -311,14 +359,14 @@
       top: -6px;
       font-size: 11px;
       font-weight: 800;
-      color: #fcd34d;
+      color: var(--warning-text);
       opacity: 0;
       pointer-events: none;
     }
     .impact-badge.is-popping {
-      background: rgba(16, 185, 129, 0.32);
+      background: rgba(16, 185, 129, 0.28);
       border-color: rgba(245, 158, 11, 0.85);
-      color: #fef3c7;
+      color: var(--text);
       animation: impactScorePop 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .impact-badge.is-popping::after {
@@ -453,9 +501,9 @@
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.06em;
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: var(--emerald-soft);
+      color: var(--success-strong);
+      border: 1px solid rgba(23, 107, 75, 0.38);
       margin-bottom: 10px;
     }
     h1 { margin: 0; font-size: 28px; }
@@ -465,7 +513,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-top: 16px;
     }
     .pill-link, .pill-btn {
@@ -485,19 +533,19 @@
       color: var(--blue);
     }
     .pill-btn {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      color: #34d399;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(23, 107, 75, 0.45);
+      color: var(--success-strong);
       cursor: pointer;
       transition: background 0.15s ease, transform 0.12s ease;
     }
-    .pill-btn:hover { background: rgba(16, 185, 129, 0.28); }
+    .pill-btn:hover { background: rgba(16, 185, 129, 0.24); }
     .pill-btn:active { transform: scale(0.98); }
     .action-feedback {
       margin: 10px 0 0;
       min-height: 20px;
       font-size: 13px;
-      color: #34d399;
+      color: var(--success-strong);
       font-weight: 600;
     }
     .qr-modal-backdrop {
@@ -586,8 +634,8 @@
       box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.22);
     }
     .qr-ref-input-group.is-valid {
-      border-color: #34d399;
-      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.22);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(23, 107, 75, 0.22);
     }
     .qr-ref-prefix {
       display: inline-flex;
@@ -616,8 +664,8 @@
       text-transform: uppercase;
       outline: none;
     }
-    .qr-ref-input.is-invalid { color: #fca5a5; }
-    .qr-ref-input.is-valid { color: #6ee7b7; }
+    .qr-ref-input.is-invalid { color: var(--danger-text); }
+    .qr-ref-input.is-valid { color: var(--success-text); }
     .qr-ref-validation-msg {
       min-height: 16px;
       margin: 0 0 10px;
@@ -627,10 +675,10 @@
       line-height: 1.35;
     }
     .qr-ref-validation-msg.is-invalid {
-      color: #fca5a5;
+      color: var(--danger-text);
     }
     .qr-ref-validation-msg.is-valid {
-      color: #6ee7b7;
+      color: var(--success-text);
     }
     .qr-ref-validation-msg[hidden] {
       display: none;
@@ -657,24 +705,30 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
+      box-shadow: var(--card-shadow);
     }
     a.btn {
       display: inline-block;
       margin-top: 10px;
-      padding: 10px 14px;
+      padding: 10px 15px;
       border-radius: 10px;
       background: var(--emerald);
-      color: #06281e;
+      color: var(--on-emerald);
       font-weight: 700;
       text-decoration: none;
+      transition: opacity 0.15s ease, transform 0.12s ease;
     }
+    a.btn:hover { opacity: 0.92; }
+    a.btn:active { transform: scale(0.98); }
     a.link { color: var(--blue); text-decoration: none; font-weight: 600; }
+    a.link:hover { text-decoration: underline; }
     .faq-section {
       margin-top: 32px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px;
+      box-shadow: var(--card-shadow);
     }
     .faq-header {
       margin-bottom: 18px;
@@ -690,7 +744,7 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #34d399;
+      color: var(--success-strong);
     }
     details.faq-item {
       background: var(--surface-alt);
@@ -700,7 +754,7 @@
       margin-bottom: 10px;
     }
     details.faq-item[open] {
-      border-color: rgba(16, 185, 129, 0.55);
+      border-color: var(--emerald);
     }
     details.faq-item summary {
       cursor: pointer;
@@ -725,7 +779,7 @@
     details.faq-item .faq-answer {
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid var(--divider);
       font-size: 14px;
     }
     .tier-table {
@@ -737,7 +791,7 @@
     .tier-table th, .tier-table td {
       text-align: left;
       padding: 8px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--divider);
       color: var(--body);
     }
     .tier-table th {
@@ -750,6 +804,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px;
+      box-shadow: var(--card-shadow);
     }
     .winners-header {
       display: flex;
@@ -799,9 +854,9 @@
     }
     .winners-sort-btn:active { transform: scale(0.97); }
     .winners-sort-btn.is-active {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: rgba(16, 185, 129, 0.72);
-      color: #6ee7b7;
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--success-text);
     }
     .winners-sort-btn:focus-visible {
       outline: 2px solid var(--gold);
@@ -844,9 +899,9 @@
       width: 28px;
       height: 28px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
+      background: rgba(245, 158, 11, 0.14);
       border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
+      color: var(--warning-text);
       font-size: 12px;
       font-weight: 800;
       flex-shrink: 0;
@@ -864,14 +919,14 @@
       text-align: right;
       font-weight: 800;
       font-size: 14px;
-      color: #34d399;
+      color: var(--success-strong);
       white-space: nowrap;
     }
     .winners-empty {
       padding: 16px;
       border-radius: 12px;
       background: var(--surface-alt);
-      border: 1px dashed rgba(56, 189, 248, 0.4);
+      border: 1px dashed rgba(24, 90, 138, 0.38);
       font-size: 13px;
       color: var(--body);
     }
@@ -883,8 +938,8 @@
       padding: 6px 10px;
       border-radius: 999px;
       background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fde68a;
+      border: 1px solid rgba(217, 119, 6, 0.42);
+      color: var(--warning-soft-text);
       font-size: 11px;
       font-weight: 700;
     }
@@ -979,7 +1034,7 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #6ee7b7;
+      color: var(--success-text);
     }
     .daily-mission-timer-sub {
       font-size: 12.5px;
@@ -997,9 +1052,9 @@
       gap: 6px;
       padding: 6px 12px;
       border-radius: 10px;
-      background: rgba(7, 18, 38, 0.86);
-      border: 1px solid rgba(245, 158, 11, 0.58);
-      color: #fde68a;
+      background: var(--surface-inset);
+      border: 1px solid rgba(217, 119, 6, 0.52);
+      color: var(--warning-soft-text);
       font-size: 15px;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
@@ -1020,6 +1075,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px;
+      box-shadow: var(--card-shadow);
     }
     .payout-calc-card {
       margin: 0 0 18px;
@@ -1045,11 +1101,11 @@
     .payout-calc-rate-note {
       font-size: 11.5px;
       font-weight: 700;
-      color: #6ee7b7;
+      color: var(--success-text);
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(23, 107, 75, 0.35);
     }
     .payout-calc-controls {
       display: grid;
@@ -1080,7 +1136,7 @@
       padding: 8px 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(7, 18, 38, 0.85);
+      background: var(--surface-inset);
       color: var(--text);
       font-family: inherit;
       font-size: 14px;
@@ -1104,7 +1160,7 @@
       min-height: 32px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(15, 36, 70, 0.72);
+      background: var(--surface-chip);
       color: var(--body);
       font-family: inherit;
       font-size: 11.5px;
@@ -1114,8 +1170,8 @@
     }
     .payout-preset-btn:hover {
       border-color: var(--emerald);
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.16);
+      color: var(--success-text);
+      background: var(--emerald-soft);
     }
     .payout-calc-results {
       display: grid;
@@ -1126,7 +1182,7 @@
     .payout-calc-metric {
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(7, 18, 38, 0.72);
+      background: var(--surface-inset);
       border: 1px solid var(--border);
     }
     .payout-calc-metric-label {
@@ -1142,9 +1198,9 @@
       font-weight: 800;
       color: var(--text);
     }
-    .payout-calc-metric-val.is-usd { color: #6ee7b7; }
-    .payout-calc-metric-val.is-php { color: #fcd34d; }
-    .payout-calc-metric-val.is-tier { color: #7dd3fc; font-size: 14px; }
+    .payout-calc-metric-val.is-usd { color: var(--success-text); }
+    .payout-calc-metric-val.is-php { color: var(--warning-text); }
+    .payout-calc-metric-val.is-tier { color: var(--link-text); font-size: 14px; }
     .payout-calc-progress-track {
       position: relative;
       height: 9px;
@@ -1189,8 +1245,8 @@
       font-weight: 700;
       color: var(--body);
     }
-    .payout-calc-status.is-eligible { color: #6ee7b7; }
-    .payout-calc-status.is-pending { color: #fcd34d; }
+    .payout-calc-status.is-eligible { color: var(--success-text); }
+    .payout-calc-status.is-pending { color: var(--warning-text); }
     .section-header-row {
       display: flex;
       justify-content: space-between;
@@ -1217,16 +1273,16 @@
       padding: 8px 14px;
       min-height: 40px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(24, 90, 138, 0.45);
+      color: var(--link-text);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.12s ease;
     }
-    .auth-btn:hover { background: rgba(56, 189, 248, 0.28); }
+    .auth-btn:hover { background: rgba(56, 189, 248, 0.24); }
     .auth-btn:active { transform: scale(0.98); }
     .auth-btn:focus-visible {
       outline: 2px solid var(--gold);
@@ -1234,7 +1290,7 @@
     }
     .auth-btn-secondary {
       background: rgba(148, 163, 184, 0.14);
-      border-color: rgba(148, 163, 184, 0.35);
+      border-color: var(--border);
       color: var(--body);
     }
     .referral-summary-grid {
@@ -1279,7 +1335,7 @@
     .referral-table td {
       text-align: left;
       padding: 11px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 1px solid var(--divider);
       color: var(--body);
       vertical-align: middle;
     }
@@ -1289,7 +1345,7 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--gold);
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(148, 163, 184, 0.05);
     }
     .referral-table tbody tr:last-child td { border-bottom: none; }
     .status-pill {
@@ -1302,20 +1358,22 @@
       font-weight: 800;
       letter-spacing: 0.03em;
     }
-    .status-pill-active {
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      color: #6ee7b7;
+    .status-pill-active,
+    .status-completed {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(23, 107, 75, 0.45);
+      color: var(--success-text);
     }
-    .status-pill-pending {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      color: #fcd34d;
+    .status-pill-pending,
+    .status-pending {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      color: var(--warning-text);
     }
     .status-pill-declined {
-      background: rgba(239, 68, 68, 0.18);
-      border: 1px solid rgba(239, 68, 68, 0.52);
-      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      color: var(--danger-text);
     }
     .withdrawal-filter-row {
       display: flex;
@@ -1328,8 +1386,8 @@
       margin: 14px 0 16px;
       padding: 16px;
       border-radius: 14px;
-      background: rgba(11, 25, 51, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
     }
     .wd-earnings-chart-head {
       display: flex;
@@ -1343,7 +1401,7 @@
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.7px;
-      color: #38bdf8;
+      color: var(--blue);
       margin-bottom: 2px;
     }
     .wd-earnings-chart-title {
@@ -1366,8 +1424,8 @@
     .wd-recharts-empty {
       padding: 18px 14px;
       border-radius: 10px;
-      border: 1px dashed rgba(148, 163, 184, 0.35);
-      background: rgba(7, 18, 38, 0.65);
+      border: 1px dashed var(--border);
+      background: var(--surface-inset);
       color: var(--muted);
       font-size: 12.5px;
       text-align: center;
@@ -1377,8 +1435,8 @@
       margin: 12px 0 14px;
       padding: 12px 14px;
       border-radius: 12px;
-      background: rgba(11, 25, 51, 0.88);
-      border: 1px solid rgba(16, 185, 129, 0.32);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1393,7 +1451,7 @@
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.7px;
-      color: #34d399;
+      color: var(--success-strong);
       margin-bottom: 2px;
     }
     .wd-sparkline-value {
@@ -1450,8 +1508,8 @@
       padding: 4px 9px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
+      border: 1px solid rgba(24, 90, 138, 0.45);
+      color: var(--link-text);
       font-size: 11px;
       font-weight: 700;
       text-decoration: none;
@@ -1459,8 +1517,8 @@
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
     .wd-support-link:hover {
-      background: rgba(56, 189, 248, 0.25);
-      border-color: rgba(56, 189, 248, 0.78);
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--blue);
     }
     .wd-support-link:active { transform: scale(0.97); }
     .cloud-sync-pill {
@@ -1472,14 +1530,14 @@
       font-size: 11.5px;
       font-weight: 800;
       white-space: nowrap;
-      border: 1px solid rgba(245, 158, 11, 0.48);
+      border: 1px solid rgba(217, 119, 6, 0.45);
       background: rgba(245, 158, 11, 0.14);
-      color: #fde68a;
+      color: var(--warning-soft-text);
     }
     .cloud-sync-pill.is-active {
-      border-color: rgba(16, 185, 129, 0.58);
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
+      border-color: rgba(23, 107, 75, 0.48);
+      background: var(--emerald-soft);
+      color: var(--success-text);
     }
     .geo-daily-streak-pill {
       display: inline-flex;
@@ -1488,27 +1546,27 @@
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #bae6fd;
+      border: 1px solid rgba(24, 90, 138, 0.42);
+      color: var(--link-text);
       font-size: 11px;
       font-weight: 800;
     }
     .geo-daily-streak-pill.is-unlocked {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: rgba(16, 185, 129, 0.65);
-      color: #6ee7b7;
+      background: var(--emerald-soft);
+      border-color: rgba(23, 107, 75, 0.55);
+      color: var(--success-text);
     }
     .coins-earned-cell {
       font-weight: 800;
-      color: #34d399;
+      color: var(--success-strong);
       white-space: nowrap;
     }
     .badge-tier-progress-card {
       margin-top: 14px;
       padding: 14px 16px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(11, 25, 51, 0.95), rgba(18, 40, 82, 0.85));
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--tier-card-bg);
+      border: 1px solid var(--border);
     }
     .badge-tier-progress-top {
       display: flex;
@@ -1529,9 +1587,9 @@
       gap: 5px;
       padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      color: var(--warning-text);
       font-size: 11.5px;
       font-weight: 800;
     }
@@ -1574,34 +1632,34 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: rgba(148, 163, 184, 0.1);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid var(--border);
       color: var(--muted);
     }
     .badge-tier-step.is-unlocked {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
+      background: var(--emerald-soft);
+      border-color: rgba(23, 107, 75, 0.42);
+      color: var(--success-text);
     }
     .badge-tier-step.is-current {
-      background: rgba(245, 158, 11, 0.2);
-      border-color: rgba(245, 158, 11, 0.65);
-      color: #fde68a;
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(217, 119, 6, 0.58);
+      color: var(--warning-soft-text);
     }
     .sharer-rank-1 {
-      background: rgba(245, 158, 11, 0.24);
-      border-color: rgba(245, 158, 11, 0.7);
-      color: #fde68a;
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(217, 119, 6, 0.65);
+      color: var(--warning-soft-text);
     }
     .sharer-rank-2 {
-      background: rgba(203, 213, 225, 0.18);
-      border-color: rgba(203, 213, 225, 0.55);
-      color: #f1f5f9;
+      background: rgba(148, 163, 184, 0.18);
+      border-color: rgba(100, 116, 139, 0.45);
+      color: var(--text);
     }
     .sharer-rank-3 {
-      background: rgba(217, 119, 6, 0.2);
-      border-color: rgba(217, 119, 6, 0.55);
-      color: #fdba74;
+      background: rgba(217, 119, 6, 0.18);
+      border-color: rgba(180, 83, 9, 0.5);
+      color: var(--warning-soft-text);
     }
     .sharer-score-pill {
       display: inline-flex;
@@ -1609,9 +1667,9 @@
       gap: 5px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(23, 107, 75, 0.42);
+      color: var(--success-text);
       font-size: 13px;
       font-weight: 800;
       white-space: nowrap;
@@ -1644,9 +1702,9 @@
       padding: 5px 10px;
       min-height: 32px;
       border-radius: 999px;
-      border: 1px solid rgba(240, 207, 130, 0.45);
-      background: rgba(240, 207, 130, 0.12);
-      color: #f0cf82;
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--gold);
       font-family: inherit;
       font-size: 11px;
       font-weight: 800;
@@ -1655,12 +1713,12 @@
       transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
     }
     .geo-lb-share-btn:hover {
-      background: rgba(240, 207, 130, 0.22);
-      border-color: rgba(240, 207, 130, 0.75);
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--gold);
       transform: translateY(-1px);
     }
     .geo-lb-share-btn:focus-visible {
-      outline: 2px solid #f0cf82;
+      outline: 2px solid var(--gold);
       outline-offset: 2px;
     }
     .geo-map-frame {
@@ -2423,10 +2481,11 @@
     }
     .quick-tutorial-section {
       margin-top: 28px;
-      background: linear-gradient(145deg, #161d27, #1d2633);
+      background: var(--tutorial-bg);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 24px;
+      box-shadow: var(--card-shadow);
     }
     .quick-tutorial-grid {
       display: grid;
@@ -2435,7 +2494,7 @@
       margin-top: 14px;
     }
     .tutorial-card {
-      background: var(--surface-alt);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
@@ -2463,19 +2522,19 @@
       white-space: nowrap;
     }
     .tutorial-pill-flags {
-      background: rgba(59, 130, 246, 0.2);
-      border: 1px solid rgba(96, 165, 250, 0.55);
-      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(37, 99, 235, 0.42);
+      color: var(--info-pill-text);
     }
     .tutorial-pill-geo {
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(52, 211, 153, 0.55);
-      color: #a7f3d0;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(23, 107, 75, 0.45);
+      color: var(--success-text);
     }
     .tutorial-pill-capitals {
-      background: rgba(236, 72, 153, 0.2);
-      border: 1px solid rgba(244, 114, 182, 0.55);
-      color: #fbcfe8;
+      background: rgba(236, 72, 153, 0.16);
+      border: 1px solid rgba(219, 39, 119, 0.42);
+      color: var(--pink-text);
     }
     .tutorial-card p {
       margin: 0;
@@ -2493,8 +2552,8 @@
     .setup-checklist {
       margin-top: 10px;
       border-radius: 10px;
-      background: rgba(7, 18, 38, 0.65);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
       padding: 10px 12px;
       font-size: 12.5px;
       color: var(--body);
@@ -2502,7 +2561,7 @@
     .setup-checklist summary {
       cursor: pointer;
       font-weight: 800;
-      color: #7dd3fc;
+      color: var(--link-text);
       list-style: none;
     }
     .setup-checklist summary::-webkit-details-marker { display: none; }
@@ -2530,57 +2589,61 @@
     }
     .theme-toggle-btn:hover { border-color: var(--gold); }
     .theme-toggle-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-    /* Eye-comfort Light Mode harmonizations for warm neutral alabaster surfaces */
-    html[data-theme="light"] .badge {
-      background: rgba(30, 125, 92, 0.12);
-      color: #165f46;
-      border-color: rgba(30, 125, 92, 0.35);
+    /* Soft Ivory Light Mode fine-tuning */
+    html[data-theme="light"] .badge,
+    html[data-theme="light"] .impact-badge {
+      background: rgba(23, 107, 75, 0.11);
+      border-color: rgba(23, 107, 75, 0.34);
+      color: #145c40;
     }
     html[data-theme="light"] .share-btn {
-      background: rgba(183, 121, 31, 0.12);
-      border-color: rgba(183, 121, 31, 0.42);
-      color: #7c4d12;
-    }
-    html[data-theme="light"] .impact-badge {
-      background: rgba(30, 125, 92, 0.12);
-      border-color: rgba(30, 125, 92, 0.35);
-      color: #165f46;
+      background: rgba(143, 91, 8, 0.11);
+      border-color: rgba(143, 91, 8, 0.38);
+      color: #7a4b06;
     }
     html[data-theme="light"] .whatsapp-btn {
-      background: rgba(22, 130, 68, 0.12);
-      border-color: rgba(22, 130, 68, 0.4);
-      color: #145c34;
+      background: rgba(20, 92, 64, 0.11);
+      border-color: rgba(20, 92, 64, 0.38);
+      color: #145c40;
     }
     html[data-theme="light"] .messenger-btn {
-      background: rgba(37, 107, 158, 0.12);
-      border-color: rgba(37, 107, 158, 0.4);
-      color: #1b527b;
-    }
-    html[data-theme="light"] .quick-tutorial-section {
-      background: linear-gradient(145deg, #faf9f5, #efede6);
-      border-color: var(--border);
-    }
-    html[data-theme="light"] .tutorial-card,
-    html[data-theme="light"] .payout-calc-card {
-      background: var(--surface);
-      border-color: var(--border);
+      background: rgba(24, 90, 138, 0.11);
+      border-color: rgba(24, 90, 138, 0.38);
+      color: #165382;
     }
     html[data-theme="light"] .geo-map-frame {
-      background: radial-gradient(circle at center, #e6edf2, #dbe5ec);
-      border-color: rgba(37, 107, 158, 0.32);
+      background: radial-gradient(circle at center, #e6efe9, #d8e5de);
+      border-color: rgba(23, 107, 75, 0.28);
       box-shadow:
-        0 8px 22px rgba(15, 23, 42, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.78),
-        inset 0 -8px 18px rgba(15, 23, 42, 0.06);
+        0 8px 22px rgba(23, 43, 37, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -8px 18px rgba(23, 43, 37, 0.05);
+    }
+    html[data-theme="light"] .geo-map-zoom-controls {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: var(--border);
+      box-shadow: 0 4px 12px rgba(23, 43, 37, 0.12);
+    }
+    html[data-theme="light"] .geo-map-zoom-btn {
+      color: #172b25;
+    }
+    html[data-theme="light"] .geo-map-zoom-btn.is-reset {
+      color: #8f5b08;
+      border-color: rgba(143, 91, 8, 0.35);
+    }
+    html[data-theme="light"] .geo-map-zoom-btn.is-reset.is-zoomed {
+      background: rgba(143, 91, 8, 0.12);
+      border-color: rgba(143, 91, 8, 0.55);
+      color: #7a4b06;
     }
     html[data-theme="light"] .geo-lb-share-btn {
-      background: rgba(183, 121, 31, 0.12);
-      border-color: rgba(183, 121, 31, 0.42);
-      color: #7c4d12;
+      background: rgba(143, 91, 8, 0.11);
+      border-color: rgba(143, 91, 8, 0.38);
+      color: #7a4b06;
     }
     html[data-theme="light"] .geo-lb-share-btn:hover {
-      background: rgba(183, 121, 31, 0.2);
-      border-color: rgba(183, 121, 31, 0.65);
+      background: rgba(143, 91, 8, 0.18);
+      border-color: rgba(143, 91, 8, 0.62);
     }
     html[data-theme="light"] input,
     html[data-theme="light"] select {
@@ -2588,13 +2651,38 @@
       color: var(--text);
       border-color: var(--border);
     }
+    /* Keep Live 1v1 Duel invite banner intentionally dark in BOTH themes for crisp contrast */
     .geo-duel-section {
       margin-top: 24px;
-      background: linear-gradient(155deg, rgba(17, 24, 39, 0.96), rgba(30, 41, 59, 0.94));
+      background: linear-gradient(155deg, #111827, #1e293b);
       border: 1.5px solid rgba(245, 158, 11, 0.55);
       border-radius: 18px;
       padding: 22px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      color: #f8fafc;
+      --text: #f8fafc;
+      --body: #cbd5e1;
+      --muted: #94a3b8;
+      --emerald: #3fb68b;
+      --emerald-soft: rgba(63, 182, 139, 0.18);
+      --on-emerald: #06281e;
+      --success-strong: #6ee7b7;
+      --warning-soft-text: #fde68a;
+    }
+    .geo-duel-section .badge {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+    .geo-duel-section .pill-btn {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+    }
+    .geo-duel-section .qr-close-btn {
+      background: rgba(148, 163, 184, 0.18);
+      border-color: rgba(148, 163, 184, 0.42);
+      color: #f8fafc;
     }
     .geo-duel-section[hidden] { display: none; }
     .duel-header-row {
@@ -2625,15 +2713,38 @@
       align-items: center;
       margin-top: 14px;
     }
-    html[data-theme="light"] .geo-duel-section {
-      background: linear-gradient(155deg, #faf9f5, #eef2f6);
-      border-color: rgba(183, 121, 31, 0.5);
-    }
-    footer {
+    .stat-val-success { color: var(--success-text); }
+    .stat-val-strong { color: var(--success-strong); }
+    .stat-val-warning { color: var(--warning-text); }
+    .stat-val-info { color: var(--link-text); }
+    footer.site-footer {
       margin-top: 40px;
+      padding: 22px 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
       font-size: 13px;
       color: var(--muted);
       text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      margin: 0 0 12px;
+    }
+    .footer-links a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+    .footer-meta {
+      margin: 0;
+      line-height: 1.6;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -2651,15 +2762,15 @@
           <button type="button" id="web-theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle Light and Dark eye-comfort mode" aria-pressed="false">
             ☀️ Light Mode
           </button>
-          <span id="impact-score-badge" class="impact-badge" aria-live="polite" title="Your social sharing Impact Score">
-            Impact Score: 0
+          <span id="impact-score-badge" class="impact-badge" aria-live="polite" title="Your browser Share Action Score">
+            Share Score: 0
           </span>
           <span class="tooltip-wrap tooltip-align-right">
             <button type="button" id="share-socials-btn" class="share-btn" aria-label="Share Quizly: World Geography to socials" aria-describedby="share-socials-tooltip">
               <span aria-hidden="true">↗</span> Share to Socials
             </button>
             <span id="share-socials-tooltip" class="subtle-tooltip" role="tooltip">
-              Adds +1 to your Impact Score every time you share and helps you climb the Top 5 Sharers board.
+              Adds +1 to your browser Share Action Score each time you share (not verified installs).
             </span>
           </span>
           <span id="share-whatsapp-wrap" class="tooltip-wrap tooltip-align-right" hidden>
@@ -2667,7 +2778,7 @@
               <span aria-hidden="true">💬</span> Share via WhatsApp
             </button>
             <span id="share-whatsapp-tooltip" class="subtle-tooltip" role="tooltip">
-              Fast mobile share to WhatsApp chats with your referral link — adds +1 to your Impact Score!
+              Fast mobile share to WhatsApp chats with your referral link — adds +1 to your Share Action Score.
             </span>
           </span>
           <span id="share-messenger-wrap" class="tooltip-wrap tooltip-align-right" hidden>
@@ -2675,7 +2786,7 @@
               <span aria-hidden="true">⚡</span> Share via Messenger
             </button>
             <span id="share-messenger-tooltip" class="subtle-tooltip" role="tooltip">
-              Quick mobile share to Facebook Messenger friends with your referral link — adds +1 to your Impact Score!
+              Quick mobile share to Facebook Messenger friends with your referral link — adds +1 to your Share Action Score.
             </span>
           </span>
         </div>
@@ -2705,21 +2816,16 @@
         </div>
       </div>
       <nav class="quick-links" aria-label="Quick navigation">
-        <a class="pill-link" href="#app-modes-showcase">App Modes Showcase</a>
-        <a class="pill-link" href="#quick-tutorial">How It Works</a>
-        <a class="pill-link" href="#faq">Rewards &amp; Withdrawal FAQ</a>
-        <a class="pill-link" href="#referral-history">Referral History</a>
-        <a class="pill-link" href="#withdrawal-history">My Withdrawals</a>
-        <a class="pill-link" href="#global-geo-leaderboard">Geo Leaderboard</a>
-        <a class="pill-link" href="#top-sharers">Top Sharers</a>
-        <a class="pill-link" href="#recent-winners">Recent Winners</a>
+        <a class="pill-link" href="#app-modes-showcase">Modes &amp; Map Preview</a>
+        <a class="pill-link" href="#faq">Rewards &amp; Payout FAQ</a>
+        <a class="pill-link" href="#withdrawal-history">Calculator &amp; Wallet</a>
+        <a class="pill-link" href="#global-geo-leaderboard">Leaderboards</a>
         <a class="pill-link" href="privacy-policy.html">Privacy Policy</a>
-        <a class="pill-link" href="account-deletion.html#deletion-form">Account Deletion Form</a>
-        <a class="pill-link" href="app-ads.txt">app-ads.txt</a>
+        <a class="pill-link" href="account-deletion.html#deletion-form">Delete Account</a>
         <span class="tooltip-wrap">
           <button type="button" id="copy-referral-btn" class="pill-btn" aria-describedby="copy-referral-tooltip">Copy Referral Link</button>
           <span id="copy-referral-tooltip" class="subtle-tooltip" role="tooltip">
-            Copies your unique invite link and adds +1 to your Impact Score (10s cooldown) to boost your Top Sharers rank.
+            Copies your unique invite link and adds +1 to your Share Action Score (10s cooldown).
           </span>
         </span>
         <button type="button" id="show-qr-btn" class="pill-btn" aria-haspopup="dialog" aria-controls="qr-modal">Show Referral QR</button>
@@ -2799,7 +2905,7 @@
             <h3>🏁 Flag Quizzes</h3>
             <span class="tutorial-pill tutorial-pill-flags">4 MODES</span>
           </div>
-          <p>Recognize all <strong>195 UN sovereign countries + 30 territories &amp; regions (225 flags)</strong> across <strong>Classic</strong>, <strong>Reverse</strong>, <strong>60s Blitz</strong>, and <strong>Continent Tour</strong> with smart visual-similarity confusers (e.g. Indonesia vs. Poland).</p>
+          <p>Recognize all <strong>195 commonly listed countries (193 UN member states + 2 UN observer states) + 30 territories &amp; regions (225 flags total)</strong> across <strong>Classic</strong>, <strong>Reverse</strong>, <strong>60s Blitz</strong>, and <strong>Continent Tour</strong> with smart visual-similarity confusers (e.g. Indonesia vs. Poland).</p>
           <ul>
             <li>Progressive Easy → Medium → Hard lookalike flag mapping plus up to <strong>3.0x combo</strong> multipliers.</li>
             <li>Start every UTC day with <strong>5 free Energy Hearts</strong> (auto-refills to 5 at 00:00 UTC) and <strong>5 ❤️ lives</strong> per round.</li>
@@ -2972,8 +3078,8 @@
         <div class="faq-answer">
           <p>Coins convert transparently inside the Cashout Wallet at <strong>100,000 Coins = $1.00 USD</strong> and are calibrated by region so rewards remain sustainable long term. Players earn Coins automatically from gameplay through:</p>
           <ul>
-            <li><strong>10 Trivia Modes Across 4 Groups:</strong> World Flags (Classic, Reverse, 60s Blitz, Continent Tour), Geography &amp; Maps (2.5D Map Silhouettes + Philippines Pack), World Capitals, and World Challenges &amp; Trivia (Daily 10 World Challenge, 24 World Landmarks, and 38 Currencies &amp; Languages) with combo streak multipliers up to 3.0x and dynamic +35%/+75% difficulty rewards — round Coins are credited automatically at the end of every qualifying round (never locked behind ads). There is <strong>no hard daily coin cap</strong>; to keep rewards sustainable, per-quiz Coins scale dynamically across the 30-tier daily ad schedule (default <strong>1–10 ads: 100% · 11–20 ads: 50% · 21–30 ads: 20%</strong>, resetting at 00:00 UTC; live rate updates apply to future rounds only and never deduct previously earned coins).</li>
-            <li><strong>30-Day Daily Login Streak, Daily Mystery &amp; 24-Hour Missions:</strong> Progressive daily Coin check-ins (Day 1 to Day 30), Daily Geography Mystery Challenge (with Free Hint tokens or 100 🪙 letter hints), 15-point Continent Mastery Badge bonuses, Daily Trivia Missions (resetting at <strong>00:00 UTC</strong>), and the 5-Heart Finisher Chest. Plus a <strong>Free Daily Item Wheel</strong> awarding non-cash gameplay helpers only (Hearts, 50:50 Lifelines, Streak Shield, Free Mystery Hints, or Continent Mastery points).</li>
+            <li><strong>10 Trivia Modes Across 4 Groups:</strong> World Flags (Classic, Reverse, 60s Blitz, Continent Tour covering 195 commonly listed countries + 30 territories &amp; regions), Geography &amp; Maps (2.5D Map Silhouettes + Philippines Pack), World Capitals, and World Challenges &amp; Trivia (Daily 10 World Challenge, 24 World Landmarks, and 38 Currencies &amp; Languages) with combo streak multipliers up to 3.0x and dynamic +35%/+75% difficulty rewards. <strong>No ads are required to earn Coins</strong> — round Coins credit automatically after every qualifying round. There is <strong>no hard daily coin cap</strong>; to keep rewards sustainable, optional rewarded ad activity adjusts the 30-tier daily activity pace schedule (default <strong>1–10: 100% · 11–20: 50% · 21–30: 20%</strong>, resetting at 00:00 UTC; updates apply to future rounds only and never deduct already-earned coins).</li>
+            <li><strong>30-Day Daily Login Streak, Daily Mystery &amp; 24-Hour Missions:</strong> Progressive daily Coin check-ins (Day 1 to Day 30), Daily Geography Mystery Challenge (with Free Hint tokens or 100 🪙 letter hints), 15-point Continent Mastery Badge bonuses, Daily Trivia Missions (resetting at <strong>00:00 UTC</strong>), and the 5-Heart Finisher Chest. Plus a <strong>Free Daily Item Wheel</strong> awarding non-cash gameplay &amp; XP items only (Bonus XP, Hearts, 50:50 Lifelines, Streak Shield, Free Mystery Hints, or Continent Mastery points).</li>
             <li><strong>Optional Gameplay-Only Rewarded Ads:</strong> Players may optionally watch a rewarded video ad strictly for non-monetary gameplay utilities: <strong>+1 Energy Heart + 1 bonus 50:50 Lifeline</strong> (0 cashable coins) or a <strong>Weekly Streak Shield</strong>.</li>
             <li><strong>Top 10 Skill Leaderboards &amp; Monthly Public Pool:</strong> Qualifying quiz rounds count toward the Monthly Public Pool (20+ rounds/month), the <strong>Weekly Top 10 Skill Leaderboard ($1.25 / 125,000 Coins total pool</strong>, 50+ played quizzes/week with 3+ correct answers/round), and the <strong>Monthly Referral Top 10 Leaderboard ($2.50 / 250,000 Coins total pool)</strong>.</li>
           </ul>
@@ -3045,8 +3151,8 @@
           <ol>
             <li><strong>Meet Eligibility:</strong> Quizly: World Geography is strictly for players <strong>18+ years old</strong> (or legal age of majority). Keep device location enabled for country verification (no VPN/proxy), pass Firebase App Check &amp; Google Play Integrity device checks, and reach your chosen method minimum (<strong>$0.20 PH</strong>, <strong>$1.00 Wise USD</strong>, or <strong>$5.00 UPI India</strong>). Withdrawals are never locked behind mandatory ad-watch quotas.</li>
             <li><strong>Choose a Payout Method:</strong> Select <strong>GCash</strong>, <strong>MariBank</strong>, or <strong>Maya</strong> (Philippines PHP · $0.20 min, 0 PHP fee), or switch to <strong>International</strong> for <strong>Wise-to-Wise USD</strong> (Wisetag / email · $1.00 min, $0 fee) or <strong>UPI (India)</strong> ($5.00 min, delivered in INR via Wise).</li>
-            <li><strong>Review Fees &amp; Submit:</strong> Enter your account details (mobile/account number, Wise email/Wisetag, or UPI ID), account holder name, and Coin amount. Conversions (100,000 Coins = $1.00 USD), <strong>0% Quizly platform fee</strong>, and any applicable third-party provider fee (Wise USD→INR transfer/FX fee for UPI) are shown before confirming.</li>
-            <li><strong>1–7 Days Verification &amp; Priority Fulfillment:</strong> Accounts may hold <strong>1 active PENDING request at a time</strong> with a <strong>24-hour cooldown</strong> between requests. Submitted requests undergo a 1–7 days anti-fraud, VPN, and Google Play Integrity verification review — with higher Badges (Silver through Grandmaster) prioritized first in queue order. Verified payouts are fulfilled by Solelaya Dev and updated to <strong>COMPLETED</strong> in Withdrawal History (with an automatic alert in your Notification Bell inbox). If a request is declined (e.g., invalid recipient details), Coins are refunded to your wallet with the exact decline reason unless the account is suspended for policy abuse.</li>
+            <li><strong>Review Fees, Indicative Rate &amp; Submit:</strong> Enter your account details (mobile/account number, Wise email/Wisetag, or UPI ID), account holder name, and Coin amount. Conversions (100,000 Coins = $1.00 USD), indicative PHP exchange rates (updated periodically by Solelaya Dev and locked at submission), <strong>0% Quizly platform fee</strong>, and any applicable third-party provider fee (Wise USD→INR transfer/FX fee for UPI) are shown before confirming.</li>
+            <li><strong>1–7 Days Review &amp; Provider Transfer:</strong> Accounts may hold <strong>1 active PENDING request at a time</strong> with a <strong>24-hour cooldown</strong> between requests. Solelaya Dev conducts an anti-fraud, VPN, and Google Play Integrity review within <strong>1 to 7 days</strong> — with higher Ranks (Silver through Grandmaster) prioritized first in queue order. Once approved, payouts are sent through your chosen provider and marked <strong>COMPLETED</strong> in Withdrawal History (final settlement speed depends on external payment provider processing). If a request is declined (e.g., invalid recipient details), Coins are refunded to your wallet with the exact decline reason unless the account is suspended for policy abuse.</li>
           </ol>
         </div>
       </details>
@@ -3070,10 +3176,10 @@
       </details>
 
       <details class="faq-item">
-        <summary>9. What is the Impact Score and how does the Top Sharers leaderboard work?</summary>
+        <summary>9. What is the Share Action Score and how does the Top Sharers leaderboard work?</summary>
         <div class="faq-answer">
           <p>
-            Your <strong>Impact Score</strong> is a community sharing counter that increases by <strong>+1</strong> each time you share your Quizly: World Geography referral link using <strong>Share to Socials</strong>, <strong>Share via WhatsApp</strong> (on mobile devices), or <strong>Copy Referral Link</strong> (with a 10-second anti-spam cooldown). It is saved locally on your browser and syncs securely to Cloud Firestore when you sign in with Google, ranking the top 5 community ambassadors on the live <strong>Top Sharers</strong> leaderboard. Impact Score is purely a social recognition score and never pays for ad clicks or requires purchases.
+            Your <strong>Share Action Score</strong> is a browser share-action counter (not verified app installs) that increases by <strong>+1</strong> each time you trigger <strong>Share to Socials</strong>, <strong>Share via WhatsApp/Messenger</strong> (on mobile devices), or <strong>Copy Referral Link</strong> (with a 10-second anti-spam cooldown). It saves locally in your browser and only publishes to the live <strong>Top 5 Sharers</strong> leaderboard when you sign in with Google and share. To opt out of public display, remain signed out on the website or email <a class="link" href="mailto:solelaya.dev@gmail.com">solelaya.dev@gmail.com</a> to request removal. Share Action Score is purely for community recognition and never pays for ad clicks or requires purchases.
           </p>
         </div>
       </details>
@@ -3087,7 +3193,7 @@
           <ul>
             <li><strong>Three Transparent Funding Sources:</strong> The Monthly Public Pool is automatically funded by a <strong>5% Monthly Public Pool ad-revenue share</strong> (dynamically calibrated within 3%–8% for long-term sustainability), any <strong>excess Leaderboard Reserve</strong> remaining after the Weekly Top 10 ($1.25) and Monthly Referral Top 10 ($2.50) pools are funded, plus the <strong>uncounted 1% invite overflow</strong> from solo players who joined without a referral code.</li>
             <li><strong>Proportional &amp; Fair Across All 10 Modes:</strong> Your payout share equals your qualifying monthly activity divided by all qualified players' activity for that month — so whether you specialize in Flags, 2.5D Maps, Capitals, Daily 10, Landmarks, or Currencies &amp; Languages, every completed round boosts your monthly bonus equally.</li>
-            <li><strong>100% Skill-Based &amp; Policy-Compliant:</strong> Pool bonuses require zero deposits, zero purchases, and zero mandatory ad-watch quotas — optional rewarded ads only grant gameplay-only utilities (+1 Energy Heart and 50:50 Lifelines).</li>
+            <li><strong>Free &amp; Skill-Based Reward Structure:</strong> Pool bonuses require zero deposits, zero purchases, and zero mandatory ad-watch quotas — optional rewarded ads only grant gameplay-only utilities (+1 Energy Heart and 50:50 Lifelines).</li>
           </ul>
         </div>
       </details>
@@ -3130,15 +3236,15 @@
           </div>
           <div class="referral-stat-box">
             <div class="referral-stat-label">Active (5+ ❤️)</div>
-            <div id="ref-stat-active" class="referral-stat-value" style="color:#6ee7b7;">0</div>
+            <div id="ref-stat-active" class="referral-stat-value stat-val-success">0</div>
           </div>
           <div class="referral-stat-box">
             <div class="referral-stat-label">Pending (&lt; 5 ❤️)</div>
-            <div id="ref-stat-pending" class="referral-stat-value" style="color:#fcd34d;">0</div>
+            <div id="ref-stat-pending" class="referral-stat-value stat-val-warning">0</div>
           </div>
           <div class="referral-stat-box">
             <div class="referral-stat-label">Total Coins Earned</div>
-            <div id="ref-stat-coins" class="referral-stat-value" style="color:#34d399;">0 Coins</div>
+            <div id="ref-stat-coins" class="referral-stat-value stat-val-strong">0 Coins</div>
           </div>
         </div>
 
@@ -3198,8 +3304,8 @@
 
       <div id="payout-calculator-card" class="payout-calc-card" aria-label="Payout Calculator utility">
         <div class="payout-calc-head">
-          <span class="payout-calc-title">🧮 Quick Payout Calculator (100,000 Coins = $1.00 USD · 0% Fee)</span>
-          <span id="payout-calc-rate-badge" class="payout-calc-rate-note">Fixed Rate: 1 USD = ₱58.00 PHP</span>
+          <span class="payout-calc-title">🧮 Quick Payout Calculator (100,000 Coins = $1.00 USD · 0% Quizly Fee)</span>
+          <span id="payout-calc-rate-badge" class="payout-calc-rate-note">Indicative Rate: 1 USD = ₱58.00 PHP (locked at submission)</span>
         </div>
         <div class="payout-calc-controls">
           <div class="payout-calc-field">
@@ -3286,19 +3392,19 @@
             </div>
             <div class="referral-stat-box">
               <div class="referral-stat-label">Completed Paid</div>
-              <div id="wd-stat-completed" class="referral-stat-value" style="color:#6ee7b7;">$0.00</div>
+              <div id="wd-stat-completed" class="referral-stat-value stat-val-success">$0.00</div>
             </div>
             <div class="referral-stat-box">
               <div class="referral-stat-label">Pending Review</div>
-              <div id="wd-stat-pending" class="referral-stat-value" style="color:#fcd34d;">0</div>
+              <div id="wd-stat-pending" class="referral-stat-value stat-val-warning">0</div>
             </div>
             <div class="referral-stat-box">
               <div class="referral-stat-label">Total Coins Redeemed</div>
-              <div id="wd-stat-coins" class="referral-stat-value" style="color:#38bdf8;">0 Coins</div>
+              <div id="wd-stat-coins" class="referral-stat-value stat-val-info">0 Coins</div>
             </div>
             <div class="referral-stat-box">
               <div class="referral-stat-label">Daily Login Streak</div>
-              <div id="wd-stat-streak" class="referral-stat-value" style="color:#fbbf24;">🔥 1 Day</div>
+              <div id="wd-stat-streak" class="referral-stat-value stat-val-warning">🔥 1 Day</div>
             </div>
           </div>
 
@@ -3383,15 +3489,15 @@
           <div class="referral-summary-grid" aria-label="Synced coins history summary metrics">
             <div class="referral-stat-box">
               <div class="referral-stat-label">Logged Earned</div>
-              <div id="ch-stat-earned" class="referral-stat-value" style="color:#6ee7b7;">+0 🪙</div>
+              <div id="ch-stat-earned" class="referral-stat-value stat-val-success">+0 🪙</div>
             </div>
             <div class="referral-stat-box">
               <div class="referral-stat-label">From Quizzes</div>
-              <div id="ch-stat-quiz" class="referral-stat-value" style="color:#38bdf8;">+0 🪙</div>
+              <div id="ch-stat-quiz" class="referral-stat-value stat-val-info">+0 🪙</div>
             </div>
             <div class="referral-stat-box">
               <div class="referral-stat-label">Wheel &amp; Bonus</div>
-              <div id="ch-stat-rewards" class="referral-stat-value" style="color:#fcd34d;">+0 🪙</div>
+              <div id="ch-stat-rewards" class="referral-stat-value stat-val-warning">+0 🪙</div>
             </div>
             <div class="referral-stat-box">
               <div class="referral-stat-label">Synced Entries</div>
@@ -3471,21 +3577,21 @@
     <section id="top-sharers" class="sharers-section" aria-labelledby="top-sharers-heading">
       <div class="section-header-row">
         <div>
-          <div class="badge">SOCIAL IMPACT LEADERBOARD</div>
-          <h2 id="top-sharers-heading">Top Sharers (Top 5 by Impact Score)</h2>
+          <div class="badge">COMMUNITY SHARE ACTION BOARD</div>
+          <h2 id="top-sharers-heading">Top Sharers (Top 5 by Share Action Score)</h2>
           <p style="margin:0; font-size:13px;">
-            Players who spread the word using <strong>Share to Socials</strong> climb the Top 5 Impact Score board. Every verified share increases your Impact Score!
+            Tracks community share actions triggered via <strong>Share to Socials</strong> or <strong>Copy Referral Link</strong> (a browser share counter, not verified installs). Only synced if you sign in with Google — stay signed out or email <a class="link" href="mailto:solelaya.dev@gmail.com">solelaya.dev@gmail.com</a> to opt out of public display.
           </p>
         </div>
-        <span id="top-sharers-updated-label" class="impact-badge">Live · Top 5 Impact Board</span>
+        <span id="top-sharers-updated-label" class="impact-badge">Live · Top 5 Share Board</span>
       </div>
       <ol id="top-sharers-list" class="winners-list" aria-live="polite">
         <li class="winners-empty">
-          <strong>Be Among the First Top 5 Sharers:</strong> No placeholder accounts are shown. Use <strong>Share to Socials</strong> at the top of the page and sign in with Google to publish your live Impact Score onto the Top 5 board.
+          <strong>Be Among the First Top 5 Sharers:</strong> No placeholder accounts are shown. Use <strong>Share to Socials</strong> at the top of the page and sign in with Google to publish your Share Action Score onto the Top 5 board.
         </li>
       </ol>
       <div id="your-impact-strip" class="your-impact-strip">
-        <span id="your-impact-strip-text">Your Impact Score: 0 · Share Quizly to socials to grow your score.</span>
+        <span id="your-impact-strip-text">Your Local Share Action Score: 0 · Share Quizly to socials to grow your score.</span>
       </div>
     </section>
 
@@ -3533,8 +3639,22 @@
       </ol>
     </section>
 
-    <footer>
-      Sponsored &amp; maintained solely by Solelaya Dev (solelaya.dev@gmail.com). Google LLC is not a sponsor of, nor affiliated with, any leaderboard or prize in this app.
+    <footer class="site-footer" aria-label="Site footer">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://play.google.com/store/apps/details?id=com.aistudio.flagquiz.wvxrkm" target="_blank" rel="noopener noreferrer">Google Play App</a>
+        <a href="#faq">Rewards &amp; Payout FAQ</a>
+        <a href="#referral-history">Referral History</a>
+        <a href="#withdrawal-history">My Withdrawals</a>
+        <a href="#recent-winners">Recent Winners</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="account-deletion.html#deletion-form">Account Deletion</a>
+        <a href="app-ads.txt">app-ads.txt</a>
+        <a href="mailto:solelaya.dev@gmail.com">Contact Support</a>
+      </nav>
+      <p class="footer-meta">
+        <strong>Quizly: World Geography</strong> · Published &amp; maintained solely by <strong>Solelaya Dev</strong> (<a class="link" href="mailto:solelaya.dev@gmail.com">solelaya.dev@gmail.com</a>).<br />
+        Google LLC is not a sponsor of, nor affiliated with, any leaderboard or prize in this app.
+      </p>
     </footer>
   </div>
 
@@ -3649,7 +3769,7 @@
 
       function renderImpactScore(count, shouldAnimate) {
         if (!impactBadgeEl) return;
-        impactBadgeEl.textContent = "Impact Score: " + count;
+        impactBadgeEl.textContent = "Share Score: " + count;
         if (shouldAnimate) {
           triggerImpactScoreAnimation();
         }
@@ -4555,7 +4675,7 @@
 
           var amtTd = document.createElement("td");
           amtTd.style.fontWeight = "800";
-          amtTd.style.color = row.amount >= 0 ? "#6ee7b7" : "#fcd34d";
+          amtTd.style.color = row.amount >= 0 ? "var(--success-text)" : "var(--warning-text)";
           amtTd.textContent = (row.amount >= 0 ? "+" : "") + row.amount.toLocaleString() + " 🪙";
           tr.appendChild(amtTd);
 
@@ -4736,7 +4856,7 @@
         var pct = minCoins > 0 ? Math.max(0, Math.min(100, Math.round((coins / minCoins) * 100))) : 100;
 
         if (payoutCalcRateBadgeEl) {
-          payoutCalcRateBadgeEl.textContent = "Fixed Rate: 1 USD = ₱" + (rateCentavos / 100).toFixed(2) + " PHP";
+          payoutCalcRateBadgeEl.textContent = "Indicative Rate: 1 USD = ₱" + (rateCentavos / 100).toFixed(2) + " PHP (locked at submission)";
         }
         if (payoutCalcUsdEl) {
           payoutCalcUsdEl.textContent = "$" + usd.toFixed(2) + " USD";
@@ -4862,9 +4982,9 @@
         if (!yourImpactStripTextEl) return;
         if (firebaseBridge.user) {
           var labelName = firebaseBridge.profileUsername || firebaseBridge.user.displayName || "Player";
-          yourImpactStripTextEl.textContent = "Signed in as " + labelName + " · Your Impact Score: " + score + " (synced to Top 5 Leaderboard on share).";
+          yourImpactStripTextEl.textContent = "Signed in as " + labelName + " · Your Share Action Score: " + score + " (synced to Top 5 Share Board on share).";
         } else {
-          yourImpactStripTextEl.textContent = "Your Local Impact Score: " + score + " · Sign in with Google in Referral History to sync your score to the Top 5 Leaderboard.";
+          yourImpactStripTextEl.textContent = "Your Local Share Action Score: " + score + " · Sign in with Google in Referral History only if you wish to appear on the public Top 5 board.";
         }
       }
 
@@ -4872,7 +4992,7 @@
         var score = incrementImpactScore();
         updateYourImpactStrip(score);
         syncImpactScoreToFirestore(score);
-        showFeedback(prefix + " Impact Score: " + score);
+        showFeedback(prefix + " Share Action Score: " + score);
       }
 
       function renderReferralHistoryTable(referrals) {
@@ -6837,7 +6957,7 @@
             document.documentElement.removeAttribute("data-theme");
           }
           if (metaTheme) {
-            metaTheme.setAttribute("content", isLight ? "#f2f1ec" : "#12171e");
+            metaTheme.setAttribute("content", isLight ? "#f6f8f5" : "#12171e");
           }
           if (toggleBtn) {
             toggleBtn.textContent = isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
