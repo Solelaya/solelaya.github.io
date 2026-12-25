@@ -8193,6 +8193,91 @@
           });
         }
       })();
+
+      /* Automatic UTM-to-Google-Play Install Referrer Forwarding (VieFaucet PTC & Campaign Attribution) */
+      (function initPlayStoreCampaignReferrerForwarding() {
+        var STORAGE_KEY = "quizly_play_utm_v1";
+        var PLAY_PREFIX = "https://play.google.com/store/apps/details?id=com.aistudio.flagquiz.wvxrkm";
+        var ALLOWED_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+        function sanitizeParam(val) {
+          if (typeof val !== "string") return "";
+          return val.trim().replace(/[^A-Za-z0-9._-]/g, "_").slice(0, 64);
+        }
+
+        function readUtmFromUrl() {
+          var found = {};
+          try {
+            var params = new URLSearchParams(window.location.search || "");
+            for (var i = 0; i < ALLOWED_KEYS.length; i++) {
+              var key = ALLOWED_KEYS[i];
+              var clean = sanitizeParam(params.get(key) || "");
+              if (clean) found[key] = clean;
+            }
+          } catch (_) {}
+          return found;
+        }
+
+        function resolveCampaignParams() {
+          var fromUrl = readUtmFromUrl();
+          if (fromUrl.utm_source) {
+            try {
+              window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(fromUrl));
+            } catch (_) {}
+            return fromUrl;
+          }
+
+          try {
+            var savedRaw = window.sessionStorage.getItem(STORAGE_KEY);
+            if (savedRaw) {
+              var parsed = JSON.parse(savedRaw);
+              if (parsed && typeof parsed === "object" && parsed.utm_source) {
+                return parsed;
+              }
+            }
+          } catch (_) {}
+
+          var docRef = "";
+          try {
+            docRef = (document.referrer || "").toLowerCase();
+          } catch (_) {}
+          if (docRef.indexOf("viefaucet") !== -1) {
+            var autoVie = {
+              utm_source: "viefaucet",
+              utm_medium: "ptc",
+              utm_campaign: "auto_referrer"
+            };
+            try {
+              window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(autoVie));
+            } catch (_) {}
+            return autoVie;
+          }
+
+          return {
+            utm_source: "website",
+            utm_medium: "landing_page"
+          };
+        }
+
+        var campaign = resolveCampaignParams();
+        var refParts = [];
+        for (var i = 0; i < ALLOWED_KEYS.length; i++) {
+          var k = ALLOWED_KEYS[i];
+          if (campaign[k]) {
+            refParts.push(k + "=" + encodeURIComponent(campaign[k]));
+          }
+        }
+        if (refParts.length === 0) return;
+
+        var encodedReferrer = encodeURIComponent(refParts.join("&"));
+        var links = document.querySelectorAll('a[href^="https://play.google.com/store/apps/details?id=com.aistudio.flagquiz.wvxrkm"]');
+        for (var j = 0; j < links.length; j++) {
+          var href = links[j].getAttribute("href") || PLAY_PREFIX;
+          if (href.indexOf("referrer=") !== -1) continue;
+          var sep = href.indexOf("?") === -1 ? "?" : "&";
+          links[j].setAttribute("href", href + sep + "referrer=" + encodedReferrer);
+        }
+      })();
     })();
   </script>
 </body>
