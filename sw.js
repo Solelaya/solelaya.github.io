@@ -1,12 +1,13 @@
-/* Quizly: World Geography — Offline-First Service Worker (Static Shell + 2.5D Silhouettes + Recent Question Pool) */
-const STATIC_CACHE = "quizly-static-v19";
-const GEO_DATA_CACHE = "quizly-geo-data-v19";
-const RECENT_POOL_CACHE = "quizly-geo-pool-v19";
+/* Quizly: World Geography — Offline-First Service Worker (Static Shell + Country Shapes + Recent Question Pool) */
+const STATIC_CACHE = "quizly-static-v20";
+const GEO_DATA_CACHE = "quizly-geo-data-v20";
+const RECENT_POOL_CACHE = "quizly-geo-pool-v20";
 const RECENT_POOL_PATH = "./__offline__/recent-geo-pool.json";
 
 const STATIC_ASSETS = [
   "./",
   "./index.html",
+  "./hero-globe.jpg",
   "./app-icon.png",
   "./favicon.svg",
   "./og-image.jpg",
