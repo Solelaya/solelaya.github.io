@@ -1,7 +1,7 @@
 /* Quizly: World Geography — Offline-First Service Worker (Static Shell + Country Shapes + Recent Question Pool) */
-const STATIC_CACHE = "quizly-static-v20";
-const GEO_DATA_CACHE = "quizly-geo-data-v20";
-const RECENT_POOL_CACHE = "quizly-geo-pool-v20";
+const STATIC_CACHE = "quizly-static-v22";
+const GEO_DATA_CACHE = "quizly-geo-data-v22";
+const RECENT_POOL_CACHE = "quizly-geo-pool-v22";
 const RECENT_POOL_PATH = "./__offline__/recent-geo-pool.json";
 
 const STATIC_ASSETS = [

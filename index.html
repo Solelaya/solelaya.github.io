@@ -703,7 +703,9 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      align-items: stretch;
       gap: 16px;
       margin-top: 20px;
     }
@@ -713,6 +715,14 @@
       border-radius: 14px;
       padding: 20px;
       box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-sizing: border-box;
+    }
+    .grid > .card a.btn {
+      margin-top: auto;
+      align-self: flex-start;
     }
     a.btn {
       display: inline-block;
@@ -2496,7 +2506,9 @@
     }
     .quick-tutorial-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      align-items: stretch;
       gap: 14px;
       margin-top: 14px;
     }
@@ -2508,6 +2520,8 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      height: 100%;
+      box-sizing: border-box;
     }
     .tutorial-card-head {
       display: flex;
@@ -3251,9 +3265,15 @@
       color: var(--success-text);
       margin-bottom: 4px;
     }
+    .container > * {
+      width: 100%;
+      box-sizing: border-box;
+    }
     .qx-gameplay-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      align-items: stretch;
       gap: 14px;
       margin-top: 14px;
     }
@@ -3267,6 +3287,8 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      height: 100%;
+      box-sizing: border-box;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .qx-mode-card:hover {
@@ -3295,6 +3317,29 @@
       color: var(--gold);
       letter-spacing: 0.03em;
     }
+    .earn-steps-grid {
+      grid-auto-rows: 1fr;
+      align-items: stretch;
+    }
+    .earn-step-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-sizing: border-box;
+    }
+    .referral-summary-grid,
+    .payout-calc-results {
+      grid-auto-rows: 1fr;
+      align-items: stretch;
+    }
+    .referral-stat-box,
+    .payout-calc-metric {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      box-sizing: border-box;
+    }
     /* Blueprint visual order — zero DOM deletion, every JS hook preserved */
     #duel-app-invite-banner { order: 3; }
     #app-modes-showcase { order: 5; }
@@ -3313,7 +3358,7 @@
     #recent-winners { order: 10; }
     #top-sharers { order: 11; }
     #referral-history { order: 12; }
-    #faq { order: 13; max-width: 900px; width: 100%; margin-left: auto; margin-right: auto; }
+    #faq { order: 13; width: 100%; max-width: 100%; }
     .qx-legal-section { order: 14; }
     .site-footer { order: 15; }
     .qx-rewards-tools-row {
@@ -3332,6 +3377,9 @@
       .qx-gameplay-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     @media (max-width: 720px) {
       .qx-topbar-links { display: none; }
@@ -3339,7 +3387,9 @@
       .qx-topbar-brand { font-size: 14.5px; }
       .qx-nav-dl { padding: 7px 12px; font-size: 12px; }
       .qx-hero { padding: 22px 16px; border-radius: 18px; }
-      .qx-gameplay-grid { grid-template-columns: 1fr; }
+      .qx-gameplay-grid,
+      .quick-tutorial-grid,
+      .grid { grid-template-columns: 1fr; }
       .container { padding: 12px 14px 86px; }
     }
   </style>
@@ -3410,8 +3460,8 @@
         <a class="qx-mode-card" href="#geo-map-preview-card">
           <span class="qx-mode-icon" aria-hidden="true">🗺️</span>
           <h3>Real Country Shapes</h3>
-          <p>Accurate Natural Earth outlines with zoom, pan, and Easy (4) / Med (6) / Hard (6) choices.</p>
-          <span class="qx-mode-tag">225 OUTLINES · +75% HARD →</span>
+          <p>Accurate Natural Earth outlines with zoom, pan, and Easy / Medium / Hard choices.</p>
+          <span class="qx-mode-tag">225 OUTLINES · 4× HARD →</span>
         </a>
         <a class="qx-mode-card" href="#app-modes-showcase">
           <span class="qx-mode-icon" aria-hidden="true">🇵🇭</span>
@@ -3599,7 +3649,7 @@
       <div class="grid" style="margin-top:12px; margin-bottom:18px;">
         <div class="card">
           <h3>1. 12 Modes + Difficulty Picker</h3>
-          <p>Switch cleanly inside the full-screen Play Hub between Flags, 225 accurate country outlines, U.S. 50 States, PH 18 Regions, PH 82 Provinces, Capitals, Landmarks, Currencies &amp; Daily 10 — pick Auto, Easy (4), Med (6), or Hard (6).</p>
+          <p>Switch cleanly inside the full-screen Play Hub between Flags, 225 accurate country outlines, U.S. 50 States, PH 18 Regions, PH 82 Provinces, Capitals, Landmarks, Currencies &amp; Daily 10 — pick Auto, Easy, Medium, or Hard.</p>
         </div>
         <div class="card">
           <h3>2. Free Daily Item Wheel (00:00 UTC)</h3>
@@ -3629,11 +3679,11 @@
         <article class="tutorial-card">
           <div class="tutorial-card-head">
             <h3>🗺️ Geography &amp; Map Quizzes</h3>
-            <span class="tutorial-pill tutorial-pill-geo">DYNAMIC +75%</span>
+            <span class="tutorial-pill tutorial-pill-geo">2× / 3× / 4× COINS</span>
           </div>
           <p>Identify all <strong>225 real country shapes</strong> plus dedicated <strong>U.S. 50 States</strong>, <strong>PH 18 Regions</strong> (incl. NIR &amp; 2024 BARMM update), and <strong>PH 82 Provinces</strong>.</p>
           <ul>
-            <li>Choose <strong>Auto</strong>, <strong>Easy (4)</strong>, <strong>Med (6)</strong>, or <strong>Hard (6)</strong> lookalike distractors with up to <strong>+75% Hard</strong> bonus coins.</li>
+            <li>Choose <strong>Auto</strong>, <strong>Easy</strong>, <strong>Medium</strong>, or <strong>Hard</strong> lookalike distractors with higher coin multipliers on Medium and Hard.</li>
             <li>Earn <strong>Continent Mastery</strong> points across 6 regions — hit <strong>15 pts</strong> for a permanent Badge + Bonus Coins.</li>
             <li>Solve the <strong>Daily Mystery Landmark</strong> (rotates 00:00 UTC) 5×/week for the Weekly Explorer badge.</li>
           </ul>
@@ -3791,7 +3841,7 @@
         <div class="faq-answer">
           <p>Coins convert transparently inside the Cashout Wallet at <strong>100,000 Coins = $1.00 USD</strong>. Players earn Coins automatically from gameplay through:</p>
           <ul>
-            <li><strong>12 Trivia Modes Across 4 Groups:</strong> World Flags (Classic, Reverse, 60s Blitz, Continent Tour covering 195 commonly listed countries + 30 territories &amp; regions), Geography &amp; Maps (225 accurate country outlines, U.S. 50 States, PH 18 Regions incl. NIR &amp; 2024 BARMM note, and PH 82 Provinces), World Capitals, and World Challenges &amp; Trivia (Daily 10 World Challenge, 24 World Landmarks, and 38 Currencies &amp; Languages) with combo streak multipliers and Easy (4) / Med (6) / Hard (6) difficulty options. <strong>No ads are required to earn Coins</strong> — round Coins credit automatically inside balanced daily reward limits, and previously earned coins are never deducted.</li>
+            <li><strong>12 Trivia Modes Across 4 Groups:</strong> World Flags (Classic, Reverse, 60s Blitz, Continent Tour covering 195 commonly listed countries + 30 territories &amp; regions), Geography &amp; Maps (225 accurate country outlines, U.S. 50 States, PH 18 Regions incl. NIR &amp; 2024 BARMM note, and PH 82 Provinces), World Capitals, and World Challenges &amp; Trivia (Daily 10 World Challenge, 24 World Landmarks, and 38 Currencies &amp; Languages) with combo streak multipliers and Easy / Medium / Hard difficulty options. <strong>No ads are required to earn Coins</strong> — round Coins credit automatically inside balanced daily reward limits, and previously earned coins are never deducted.</li>
             <li><strong>225-Flag Collection, Cosmetic Boutique, 34 Badges &amp; 24-Hour Missions:</strong> Collect all 225 world flags to claim a one-time <strong>+2,500 Coins &amp; +2,500 XP Grand Reward</strong>, unlock animated avatar frames, titles, and map styles in the <strong>Cosmetic Boutique</strong>, plus progressive daily Coin check-ins (Day 1 to Day 30), Daily Geography Mystery, 15-point Continent Mastery Badges, Daily Trivia Missions (<strong>00:00 UTC</strong>), and the 5-Heart Finisher Chest. Plus a <strong>Free Daily Item Wheel</strong> awarding non-cash gameplay &amp; XP items only (Bonus XP, Hearts, Snip 1 Lifelines, Streak Shield, Free Mystery Hints, or Continent Mastery points).</li>
             <li><strong>Invite Friends (+500 Coins &amp; 1% Bonus Paid by Quizly):</strong> Earn <strong>+500 Coins</strong> automatically when each invited friend verifies their country and uses their first <strong>5 Energy Hearts</strong>, plus an extra <strong>1% coin bonus</strong> on their earnings — both paid directly by Quizly and <strong>never deducted from your friend's coins</strong>.</li>
             <li><strong>Optional Gameplay-Only Rewarded Ads:</strong> Players may optionally watch a rewarded video ad strictly for non-monetary gameplay utilities: <strong>+1 Energy Heart + 1 bonus Snip 1 Lifeline</strong> (0 cashable coins) or a <strong>Weekly Streak Shield</strong>.</li>
