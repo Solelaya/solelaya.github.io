@@ -3489,7 +3489,7 @@
       <div class="ptc-payout-strip" role="region" aria-label="Minimum withdrawal amounts by payout method" style="margin-top:0;">
         <div class="ptc-payout-card is-featured">
           <span class="ptc-payout-region">🇵🇭 Lowest Minimum · Philippines</span>
-          <div class="ptc-payout-min">$0.20 Min <span>(~₱11–₱12)</span></div>
+          <div class="ptc-payout-min">$0.20 Min <span>(~₱12)</span></div>
           <div class="ptc-payout-methods">GCash · Maya · MariBank</div>
           <div class="ptc-payout-note">20,000 Coins · 0 PHP Quizly fee</div>
         </div>
@@ -4069,7 +4069,7 @@
       <div id="payout-calculator-card" class="payout-calc-card" aria-label="Payout Calculator utility">
         <div class="payout-calc-head">
           <span class="payout-calc-title">🧮 Quick Payout Calculator (100,000 Coins = $1.00 USD · 0% Quizly Fee)</span>
-          <span id="payout-calc-rate-badge" class="payout-calc-rate-note">Indicative Rate: 1 USD = ₱58.00 PHP (locked at submission)</span>
+          <span id="payout-calc-rate-badge" class="payout-calc-rate-note">Indicative Rate: 1 USD = ₱60.00 PHP (locked at submission)</span>
         </div>
         <div class="payout-calc-controls">
           <div class="payout-calc-field">
@@ -4097,7 +4097,7 @@
           </div>
           <div class="payout-calc-field">
             <label for="payout-calc-rate">USD → PHP Rate</label>
-            <input id="payout-calc-rate" class="payout-calc-input" type="number" min="40" max="90" step="0.25" value="58.00" inputmode="decimal" />
+            <input id="payout-calc-rate" class="payout-calc-input" type="number" min="40" max="90" step="0.25" value="60.00" inputmode="decimal" />
           </div>
         </div>
         <div class="payout-calc-presets" role="group" aria-label="Quick coin balance presets">
@@ -4114,7 +4114,7 @@
           </div>
           <div class="payout-calc-metric">
             <div class="payout-calc-metric-label">Potential PH E-Wallet (PHP)</div>
-            <div id="payout-calc-php" class="payout-calc-metric-val is-php">₱58.00 PHP</div>
+            <div id="payout-calc-php" class="payout-calc-metric-val is-php">₱60.00 PHP</div>
           </div>
           <div class="payout-calc-metric">
             <div class="payout-calc-metric-label">Method Minimum &amp; Queue</div>
@@ -4125,7 +4125,7 @@
           <div id="payout-calc-progress-fill" class="payout-calc-progress-fill is-eligible" style="width:100%;"></div>
         </div>
         <div id="payout-calc-status" class="payout-calc-status is-eligible" role="status" aria-live="polite">
-          ✅ Eligible for PH E-Wallets cashout ($1.00 USD / ₱58.00 PHP · 🥉 Bronze Standard Queue).
+          ✅ Eligible for PH E-Wallets cashout ($1.00 USD / ₱60.00 PHP · 🥉 Bronze Standard Queue).
         </div>
       </div>
 
@@ -5535,7 +5535,7 @@
         FEE_RAIL: { label: "UPI India (via Wise)", shortLabel: "🇮🇳 UPI India", minUsd: 5.00 }
       };
       var COINS_PER_USD = 100000;
-      var DEFAULT_PHP_PER_USD = 58.0;
+      var DEFAULT_PHP_PER_USD = 60.0;
 
       function totalXpForLevel(level) {
         var l = Math.max(1, Math.min(500, Math.floor(Number(level) || 1)));
